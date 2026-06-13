@@ -37,7 +37,9 @@
       "scoringBody": "牌局结束时，逐项列出每个成立的番种及其番数或分值，以及谁付给谁。",
       "rulesetsTitle": "两套规则",
       "rulesetsBody": "在香港麻将与国标麻将之间切换；教程的计分与策略会随你的选择而变。"
-    }
+    },
+    "tutorialCta": "互动教学",
+    "tutorialSub": "第一次来？跟着引导打一局——每一步都有提示。"
   },
   "seat": {
     "you": "你",
@@ -175,5 +177,8 @@
     "artSource": "来源分类：<0>SVG Oblique illustrations of Mahjong tiles</0>",
     "rulesTitle": "规则来源",
     "rulesBody": "规则、计分分值与策略取自本项目权威的「规则与策略」文档，该文档逐项通过网络核对 EMA 绿皮书（国标）、世界麻将组织番种表，以及香港计分参考资料。有争议或因牌桌而异的数值在学习页中按实标注，而非当作事实陈述。"
+  },
+  "learn": {
+    "tutorialCta": "试试互动教学"
   }
 }

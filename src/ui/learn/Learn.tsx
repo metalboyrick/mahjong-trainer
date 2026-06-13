@@ -10,9 +10,11 @@ import { LEARN_SECTIONS } from './learnContent';
 export function Learn({
   variant,
   onChangeVariant,
+  onStartTutorial,
 }: {
   variant: Variant;
   onChangeVariant: (v: Variant) => void;
+  onStartTutorial?: () => void;
 }) {
   const { t } = useTranslation(['tutorial', 'ui']);
   const [activeId, setActiveId] = useState(LEARN_SECTIONS[0]!.id);
@@ -28,8 +30,17 @@ export function Learn({
           {t('header.title')}
         </h1>
         <p className="mt-3 max-w-[60ch] text-bone-200/80">{t('header.intro')}</p>
-        <div className="mt-5">
+        <div className="mt-5 flex flex-wrap items-center gap-3">
           <VariantToggle variant={variant} onChange={onChangeVariant} />
+          {onStartTutorial && (
+            <button
+              type="button"
+              className="btn-primary min-h-[44px] text-sm"
+              onClick={onStartTutorial}
+            >
+              {t('ui:learn.tutorialCta')}
+            </button>
+          )}
         </div>
       </header>
 

@@ -1,0 +1,62 @@
+{
+  "eyebrow": "Tutorial interaktif",
+  "title": "Mainkan tangan pertamamu",
+  "progress": "Langkah {{current}} dari {{total}}",
+  "next": "Lanjut",
+  "skip": "Lewati tutorial",
+  "exit": "Keluar tutorial",
+  "table": {
+    "discardArea": "Buangan",
+    "noDiscardYet": "Belum ada buangan"
+  },
+  "steps": {
+    "hand": {
+      "title": "Ini tanganmu",
+      "body": "14 ubin ini milikmu. Ada tiga seri angka — Dots 筒 (tǒng), Bambu 索 (suǒ), Karakter 萬 (wàn) — ditambah ubin kehormatan seperti angin dan naga. Setiap ubin menampilkan namanya dalam pinyin."
+    },
+    "goal": {
+      "title": "Tujuannya",
+      "body": "Untuk menang kamu butuh empat set ditambah satu pasang (14 ubin). Sebuah set adalah tiga berurutan dalam satu seri (chow), tiga ubin identik (pung), atau empat identik (kong). Kamu sudah punya satu rangkaian Dots, satu rangkaian Bambu, dan dua pasang."
+    },
+    "discardDud": {
+      "title": "Ambil giliran",
+      "body": "Satu giliran itu sederhana: kamu menarik ubin, lalu buang satu yang tidak kamu butuhkan. Angin Timur 東 (dōng) di sini adalah ubin tunggal yang tidak membantu apa pun — lepaskan saja.",
+      "hint": "Ketuk ubin Angin Timur yang disorot untuk membuangnya."
+    },
+    "claimPung": {
+      "title": "Klaim buangan",
+      "body": "Lawan baru saja membuang Angin Selatan 南 (nán). Kamu punya dua, jadi kamu bisa mengklaimnya untuk membentuk pung 碰 (pèng) — sebuah triplet. Mengklaim mengambil buangan pemain lain alih-alih menarik dari tembok.",
+      "hint": "Ketuk 碰 (pèng) untuk mengklaim pung."
+    },
+    "discardSurplus": {
+      "title": "Rapikan tanganmu",
+      "body": "Setelah mengklaim, kamu kelebihan satu ubin. Bambu 9 索 (suǒ) yang sendirian tidak cocok dengan set mana pun — buang agar tanganmu bersih dan hampir selesai.",
+      "hint": "Ketuk Bambu 9 yang disorot untuk membuangnya."
+    },
+    "ready": {
+      "title": "Tinggal satu lagi",
+      "body": "Lihat tanganmu: rangkaian Dots, rangkaian Bambu, pung Angin Selatanmu, dan dua pasang — 5 Karakter 萬 (wàn) dan Naga Merah 中 (zhōng). Melengkapi salah satu pasang menjadi triplet akan menang. Kamu hanya butuh satu ubin.",
+      "hint": "Tarik ubin berikutnya dari tembok."
+    },
+    "declareWin": {
+      "title": "Nyatakan menang",
+      "body": "Kamu menarik 5 Karakter 萬 (wàn) ketiga — itu melengkapi set keempatmu. Empat set ditambah pasangan Naga Merah adalah tangan kemenangan 和牌 (hú pái)!",
+      "hint": "Ketuk “Nyatakan menang” untuk menyelesaikan tangan."
+    },
+    "done": {
+      "title": "Kamu memenangkan tangan pertamamu!",
+      "body": "Kamu menarik, membuang, mengklaim pung, dan melengkapi empat set ditambah satu pasang. Itulah keseluruhan alurnya. Mainkan tangan sungguhan melawan komputer, atau buka mode Belajar untuk skor dan strategi."
+    }
+  },
+  "nudge": {
+    "discardDud": "Bukan yang itu — buang ubin Angin Timur yang disorot agar ubin-ubin bergunamu tetap utuh.",
+    "discardSurplus": "Bukan yang itu — Bambu 9 yang disorot adalah ubin yang tidak cocok dengan apa pun.",
+    "mustClaim": "Untuk pelajaran ini, klaim pung 碰 (pèng) — ketuk tombol 碰 untuk mengambil ubin.",
+    "notNow": "Satu langkah demi satu langkah — ikuti tindakan yang disorot."
+  },
+  "done": {
+    "play": "Mainkan tangan sungguhan",
+    "replay": "Ulangi tutorial",
+    "exit": "Kembali ke beranda"
+  }
+}

@@ -62,11 +62,18 @@ export default {
           '0%, 100%': { boxShadow: '0 0 0 0 rgba(201,162,76,0.0)' },
           '50%': { boxShadow: '0 0 0 4px rgba(201,162,76,0.25)' },
         },
+        // Opacity-only entrance for absolutely-positioned coachmarks, so the
+        // animation never overrides their JS-computed top/left placement.
+        'coach-in': {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
       },
       animation: {
         'fade-up': 'fade-up 0.4s cubic-bezier(0.16,1,0.3,1) both',
         'pop-in': 'pop-in 0.28s cubic-bezier(0.16,1,0.3,1) both',
         'glow-pulse': 'glow-pulse 2.2s ease-in-out infinite',
+        'coach-in': 'coach-in 0.25s ease-out both',
       },
     },
   },
