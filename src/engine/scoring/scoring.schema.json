@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Mahjong scoring table",
+  "description": "Data-driven scoring table for one variant. The scorer reads VALUES from here; it never hardcodes points/faan. Correcting a value = editing this file, no code change. Only patterns the detector recognizes (implemented:true) are auto-applied; implemented:false rows are declarative roster entries pending detector support.",
+  "type": "object",
+  "required": ["variant", "minimumToWin", "unit", "patterns"],
+  "properties": {
+    "variant": { "enum": ["hk", "mcr"] },
+    "displayName": { "type": "string" },
+    "minimumToWin": {
+      "type": "number",
+      "description": "Minimum total (faan for hk, points for mcr) required to declare a legal win, excluding flowers when flowersCountTowardMinimum is false."
+    },
+    "flowersCountTowardMinimum": { "type": "boolean" },
+    "unit": { "enum": ["faan", "points"] },
+    "verification": {
+      "type": "object",
+      "description": "Honest provenance of the values: whether they are authoritative or placeholders."
+    },
+    "payment": { "type": "object", "description": "MCR payment model description." },
+    "payout": {
+      "type": "object",
+      "description": "HK faan->payout doubling table and limit cap."
+    },
+    "patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name_en", "value"],
+        "properties": {
+          "id": { "type": "string", "description": "Stable identifier the scorer matches against." },
+          "name_en": { "type": "string" },
+          "name_zh": { "type": "string" },
+          "value": { "type": "number", "description": "faan or points awarded." },
+          "implemented": {
+            "type": "boolean",
+            "description": "True if the engine's detector currently recognizes this pattern. If false, the row is documentation only."
+          },
+          "perTile": { "type": "boolean", "description": "Value is multiplied by tile count (e.g. flowers)." },
+          "perOccurrence": { "type": "boolean", "description": "Value is multiplied by number of matching melds (e.g. each dragon pung)." },
+          "limit": { "type": "boolean", "description": "HK: this pattern is a limit hand (caps payout)." }
+        }
+      }
+    }
+  }
+}

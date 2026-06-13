@@ -1,0 +1,73 @@
+{
+  "$schema": "./scoring.schema.json",
+  "variant": "hk",
+  "displayName": "Hong Kong / Cantonese Mahjong (faan 番 system)",
+  "minimumToWin": 3,
+  "flowersCountTowardMinimum": false,
+  "unit": "faan",
+  "verification": {
+    "status": "ALIGNED_TO_PROJECT_RULES_DOC",
+    "note": "Values transcribed from the authoritative project rules doc docs/rules-and-strategy.md (E.1), which fixes a DOCUMENTED DEFAULT for HK — not 'the' HK rules. HK is house-variable: the 3-faan minimum, the 10-faan cap, the Traditional/新章 faan->units curve, and the dealer-double are all intended to be config flags. The rules doc flags 小四喜 (small four winds), 缺一门 (voided suit), 花槓 (all flowers), and the entire faan->units curve as DISPUTED / table-dependent. Limit-hand faan are 10 or 13 by table; the 13-faan ceiling is the standard absolute cap.",
+    "authoritativeTiers": false,
+    "sources": [
+      "docs/rules-and-strategy.md (E.1)",
+      "https://en.wikipedia.org/wiki/Hong_Kong_mahjong_scoring_rules",
+      "https://www.mahjonggame.hk/learn/hk-mahjong/scoring"
+    ],
+    "lastReviewed": "2026-06-13"
+  },
+  "payout": {
+    "model": "table",
+    "base": 1,
+    "limitFaan": 10,
+    "absoluteCeilingFaan": 13,
+    "note": "DEFAULT = 'Traditional / 新章' doubling curve, cap 10 (see rules doc E.1.3). Lookup payment by faan in `table` below; faan above limitFaan pay the limit row. Dealer typically pays/collects double — applied by the caller, not encoded here. Self-draw: all three pay; discard: discarder pays. THIS CURVE IS THE LEAST-STANDARDIZED THING IN HK MAHJONG — competing curves (Simplified 3f=1, Full-spicy 2^faan) exist; expose as config.",
+    "table": [
+      { "faan": 0, "payout": 1 },
+      { "faan": 1, "payout": 2 },
+      { "faan": 2, "payout": 4 },
+      { "faan": 3, "payout": 8 },
+      { "faan": 4, "payout": 16 },
+      { "faan": 5, "payout": 24 },
+      { "faan": 6, "payout": 32 },
+      { "faan": 7, "payout": 48 },
+      { "faan": 8, "payout": 64 },
+      { "faan": 9, "payout": 96 },
+      { "faan": 10, "payout": 128 }
+    ]
+  },
+  "patterns": [
+    { "id": "all_chows", "name_en": "Common / All Chows", "name_zh": "平糊", "value": 1, "implemented": true },
+    { "id": "concealed_hand", "name_en": "Fully Concealed Hand", "name_zh": "門前清", "value": 1, "implemented": true },
+    { "id": "self_drawn", "name_en": "Self Draw", "name_zh": "自摸", "value": 1, "implemented": true },
+    { "id": "dragon_pung", "name_en": "Dragon Pung (each)", "name_zh": "箭刻", "value": 1, "implemented": true, "perOccurrence": true },
+    { "id": "seat_wind", "name_en": "Seat Wind Pung", "name_zh": "門風刻", "value": 1, "implemented": true },
+    { "id": "round_wind", "name_en": "Prevailing Wind Pung", "name_zh": "圈風刻", "value": 1, "implemented": true },
+    { "id": "robbing_the_kong", "name_en": "Robbing the Kong", "name_zh": "搶槓", "value": 1, "implemented": true },
+    { "id": "last_tile_claim", "name_en": "Win by Last Tile (discard)", "name_zh": "海底撈月", "value": 1, "implemented": true },
+    { "id": "last_tile_draw", "name_en": "Win by Last Tile (self-draw)", "name_zh": "海底撈月", "value": 1, "implemented": true },
+    { "id": "out_with_replacement", "name_en": "Win by Kong Replacement", "name_zh": "槓上開花", "value": 1, "implemented": true },
+    { "id": "flower_own", "name_en": "Flower/Season of own wind (each)", "name_zh": "正花", "value": 1, "implemented": true, "perTile": true },
+
+    { "id": "double_wind", "name_en": "Double Wind", "name_zh": "連風刻", "value": 2, "implemented": false, "note": "seat wind == round wind pung; currently scored as seat_wind+round_wind separately" },
+    { "id": "one_voided_suit", "name_en": "One Voided Suit", "name_zh": "缺一門", "value": 1, "implemented": true, "disputed": true },
+
+    { "id": "half_flush", "name_en": "Mixed One Suit (Half Flush)", "name_zh": "混一色", "value": 3, "implemented": true },
+    { "id": "all_pungs", "name_en": "All Triplets", "name_zh": "對對糊", "value": 3, "implemented": true },
+    { "id": "no_terminals", "name_en": "All Simples", "name_zh": "斷幺九", "value": 1, "implemented": true, "note": "Not in rules-doc default list; common house bonus, low priority." },
+
+    { "id": "seven_pairs", "name_en": "Seven Pairs", "name_zh": "七對", "value": 4, "implemented": true },
+    { "id": "small_three_dragons", "name_en": "Small Three Dragons", "name_zh": "小三元", "value": 5, "implemented": true },
+    { "id": "full_flush", "name_en": "All One Suit (Full Flush)", "name_zh": "清一色", "value": 7, "implemented": true },
+    { "id": "small_four_winds", "name_en": "Small Four Winds", "name_zh": "小四喜", "value": 6, "implemented": true, "disputed": true },
+    { "id": "big_three_dragons", "name_en": "Great Three Dragons", "name_zh": "大三元", "value": 8, "implemented": true },
+
+    { "id": "all_honors", "name_en": "All Honors", "name_zh": "字一色", "value": 10, "implemented": true, "limit": true },
+    { "id": "four_concealed_pungs", "name_en": "All Concealed Triplets", "name_zh": "四暗刻", "value": 10, "implemented": true, "limit": true },
+    { "id": "all_terminals", "name_en": "All Terminals", "name_zh": "清么九", "value": 10, "implemented": true, "limit": true },
+    { "id": "nine_gates", "name_en": "Nine Gates", "name_zh": "九蓮寶燈", "value": 10, "implemented": false, "limit": true },
+    { "id": "big_four_winds", "name_en": "Great Four Winds", "name_zh": "大四喜", "value": 13, "implemented": true, "limit": true },
+    { "id": "all_kongs", "name_en": "All Kongs", "name_zh": "十八羅漢", "value": 13, "implemented": true, "limit": true },
+    { "id": "thirteen_orphans", "name_en": "Thirteen Orphans", "name_zh": "十三幺", "value": 13, "implemented": true, "limit": true }
+  ]
+}
