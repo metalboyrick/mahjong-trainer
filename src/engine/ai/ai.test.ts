@@ -3,6 +3,7 @@ import { estimateShanten } from './shanten';
 import { chooseAction } from './ai';
 import { hand, tile } from '../test-helpers';
 import type { GameState, Player, Action } from '../types';
+import { ActionType } from '../types';
 
 describe('estimateShanten', () => {
   it('reports a complete hand as -1 (won)', () => {
@@ -65,8 +66,8 @@ describe('chooseAction', () => {
   it('only ever returns an action from the legal set', () => {
     const s = mkState({});
     const legal: Action[] = [
-      { type: 'discard', playerId: 0, tileId: s.players[0]!.hand[0]!.id },
-      { type: 'discard', playerId: 0, tileId: s.players[0]!.hand[1]!.id },
+      { type: ActionType.Discard, playerId: 0, tileId: s.players[0]!.hand[0]!.id },
+      { type: ActionType.Discard, playerId: 0, tileId: s.players[0]!.hand[1]!.id },
     ];
     const chosen = chooseAction(s, 0, legal);
     expect(legal).toContainEqual(chosen);
@@ -75,10 +76,10 @@ describe('chooseAction', () => {
   it('declares a win when a win action is available', () => {
     const s = mkState({});
     const legal: Action[] = [
-      { type: 'discard', playerId: 0, tileId: s.players[0]!.hand[0]!.id },
-      { type: 'declareWin', playerId: 0 },
+      { type: ActionType.Discard, playerId: 0, tileId: s.players[0]!.hand[0]!.id },
+      { type: ActionType.DeclareWin, playerId: 0 },
     ];
-    expect(chooseAction(s, 0, legal)).toEqual({ type: 'declareWin', playerId: 0 });
+    expect(chooseAction(s, 0, legal)).toEqual({ type: ActionType.DeclareWin, playerId: 0 });
   });
 
   it('prefers discarding a lone honor over a connected tile', () => {
@@ -86,11 +87,11 @@ describe('chooseAction', () => {
     const p0 = mkPlayer(0, 'd2 d3 d4 d5 d6 b4 b5 b6 c7 c7 c8 c8 wn');
     const s = mkState({ players: [p0, ...mkState({}).players.slice(1)] });
     const legal: Action[] = p0.hand.map((t) => ({
-      type: 'discard',
+      type: ActionType.Discard,
       playerId: 0,
       tileId: t.id,
     }));
-    const chosen = chooseAction(s, 0, legal) as Extract<Action, { type: 'discard' }>;
+    const chosen = chooseAction(s, 0, legal) as Extract<Action, { type: ActionType.Discard }>;
     const discarded = p0.hand.find((t) => t.id === chosen.tileId)!;
     // The lone north wind is the most disposable tile here.
     expect(discarded.kindId).toBe('wn');

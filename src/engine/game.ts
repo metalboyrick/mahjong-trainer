@@ -40,6 +40,7 @@ import type {
   ScoreContext,
   HandResult,
 } from './types';
+import { ActionType } from './types';
 import { resolveClaims, seatToLeftOf } from './legal';
 import { scoreHand } from './scoring/score';
 import { isWinningHand } from './win';
@@ -117,21 +118,21 @@ export { legalActions } from './legal';
  */
 export function applyAction(state: GameState, action: Action): GameState {
   switch (action.type) {
-    case 'draw':
+    case ActionType.Draw:
       return doDraw(state, action.playerId);
-    case 'discard':
+    case ActionType.Discard:
       return doDiscard(state, action.playerId, action.tileId);
-    case 'declareKong':
+    case ActionType.DeclareKong:
       return doDeclareKong(state, action.playerId, action.tileIds, action.kind);
-    case 'replaceFlower':
+    case ActionType.ReplaceFlower:
       return autoReplaceFlowers(state, action.playerId);
-    case 'claim':
+    case ActionType.Claim:
       return registerClaim(state, action.claim);
-    case 'pass':
+    case ActionType.Pass:
       return registerPass(state, action.playerId);
-    case 'declareWin':
+    case ActionType.DeclareWin:
       return doDeclareWin(state, action.playerId, true);
-    case 'resolveClaims':
+    case ActionType.ResolveClaims:
       return doResolveClaims(state);
   }
 }

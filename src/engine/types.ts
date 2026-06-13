@@ -124,18 +124,34 @@ export interface GameState {
 }
 
 /**
+ * Discriminant for {@link Action}. String-valued so the wire/JSON form is stable
+ * (`ActionType.Draw === 'draw'`) while call sites use named members instead of
+ * magic strings.
+ */
+export enum ActionType {
+  Draw = 'draw',
+  Discard = 'discard',
+  DeclareKong = 'declareKong',
+  ReplaceFlower = 'replaceFlower',
+  Claim = 'claim',
+  Pass = 'pass',
+  DeclareWin = 'declareWin',
+  ResolveClaims = 'resolveClaims',
+}
+
+/**
  * Actions the frontend (or AI) dispatches via `applyAction`.
  * Each action names the acting `playerId` for validation.
  */
 export type Action =
-  | { type: 'draw'; playerId: number }
-  | { type: 'discard'; playerId: number; tileId: number }
-  | { type: 'declareKong'; playerId: number; tileIds: readonly number[]; kind: KongKind }
-  | { type: 'replaceFlower'; playerId: number }
-  | { type: 'claim'; claim: PendingClaim }
-  | { type: 'pass'; playerId: number }
-  | { type: 'declareWin'; playerId: number }
-  | { type: 'resolveClaims' };
+  | { type: ActionType.Draw; playerId: number }
+  | { type: ActionType.Discard; playerId: number; tileId: number }
+  | { type: ActionType.DeclareKong; playerId: number; tileIds: readonly number[]; kind: KongKind }
+  | { type: ActionType.ReplaceFlower; playerId: number }
+  | { type: ActionType.Claim; claim: PendingClaim }
+  | { type: ActionType.Pass; playerId: number }
+  | { type: ActionType.DeclareWin; playerId: number }
+  | { type: ActionType.ResolveClaims };
 
 /** Context passed to the scorer beyond the tiles themselves. */
 export interface ScoreContext {

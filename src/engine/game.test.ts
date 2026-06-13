@@ -4,6 +4,7 @@ import { legalActions } from './legal';
 import { chooseAction } from './ai/ai';
 import { isBonus } from './tiles';
 import type { GameState } from './types';
+import { ActionType } from './types';
 
 describe('createGame', () => {
   it('is reproducible from a seed', () => {
@@ -49,7 +50,7 @@ describe('createGame', () => {
 describe('applyAction — basic loop', () => {
   it('discard moves to awaitingClaims and records the discard', () => {
     const g = createGame('hk', 3);
-    const discard = legalActions(g, g.currentPlayer).find((a) => a.type === 'discard')!;
+    const discard = legalActions(g, g.currentPlayer).find((a) => a.type === ActionType.Discard)!;
     const next = applyAction(g, discard);
     expect(next.phase).toBe('awaitingClaims');
     expect(next.lastDiscard).not.toBeNull();
@@ -58,17 +59,17 @@ describe('applyAction — basic loop', () => {
   it('does not mutate the input state (pure reducer)', () => {
     const g = createGame('hk', 3);
     const snapshot = JSON.stringify(serialize(g));
-    const discard = legalActions(g, g.currentPlayer).find((a) => a.type === 'discard')!;
+    const discard = legalActions(g, g.currentPlayer).find((a) => a.type === ActionType.Discard)!;
     applyAction(g, discard);
     expect(JSON.stringify(serialize(g))).toBe(snapshot);
   });
 
   it('passing by all players advances to the next seat to draw', () => {
     let g = createGame('hk', 5);
-    const discard = legalActions(g, g.currentPlayer).find((a) => a.type === 'discard')!;
+    const discard = legalActions(g, g.currentPlayer).find((a) => a.type === ActionType.Discard)!;
     g = applyAction(g, discard);
     // nobody claims
-    g = applyAction(g, { type: 'resolveClaims' });
+    g = applyAction(g, { type: ActionType.ResolveClaims });
     expect(g.phase).toBe('toDraw');
     expect(g.currentPlayer).toBe(1);
   });
@@ -113,11 +114,11 @@ function runToCompletion(variant: 'hk' | 'mcr', seed: number): GameState {
         if (legal.length === 0) continue;
         const act = chooseAction(g, pid, legal);
         // Only claims/passes are valid here.
-        if (act.type === 'claim' || act.type === 'pass') {
+        if (act.type === ActionType.Claim || act.type === ActionType.Pass) {
           g = applyAction(g, act);
         }
       }
-      g = applyAction(g, { type: 'resolveClaims' });
+      g = applyAction(g, { type: ActionType.ResolveClaims });
       continue;
     }
 

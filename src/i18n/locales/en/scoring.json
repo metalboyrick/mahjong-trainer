@@ -1,0 +1,4 @@
+{
+  "_comment": "Pattern names for the end-of-hand ScorePanel are sourced from the engine (name_en / name_zh) which is the authoritative list. For en the panel renders the engine name_en directly; this namespace only overrides where a locale needs its own gloss. Keyed by engine pattern id.",
+  "patterns": {}
+}

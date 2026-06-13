@@ -1,0 +1,179 @@
+{
+  "appName": "麻将训练器",
+  "homeAria": "麻将训练器首页",
+  "nav": {
+    "home": "首页",
+    "play": "对局",
+    "learn": "学习",
+    "about": "关于"
+  },
+  "variant": {
+    "hk": "香港麻将",
+    "mcr": "国标麻将",
+    "hkBadge": "香港麻将 香港",
+    "mcrBadge": "国标麻将 国标"
+  },
+  "footer": {
+    "credit": "牌面由 Cangjie6（维基共享资源）绘制，CC BY-SA 4.0。这是一款练习训练器——引擎能做什么、不能做什么请见「关于」。"
+  },
+  "language": {
+    "label": "语言",
+    "aria": "选择语言"
+  },
+  "home": {
+    "eyebrow": "一张安静的练习牌桌",
+    "title": "按麻将真正的玩法来学麻将。",
+    "intro": "与三位 AI 对手同桌，打一局真正的香港或国标麻将——完整的摸牌、打牌、吃碰杠和计分——再面对真实的牌张研习规则与策略。",
+    "playCta": "打一局",
+    "learnCta": "学习规则",
+    "chooseRuleset": "选择规则",
+    "hkBlurb": "番种计分，三番起胡，节奏轻快的社交局。最容易上手出成就感。",
+    "mcrBlurb": "1998 年竞赛标准。八分起胡，单一而稳定的番种分值表。",
+    "handCaption": "一副完整的牌：两副顺子、两副刻子，加一对将。",
+    "features": {
+      "playTitle": "打完整的一局",
+      "playBody": "摸牌、打牌，吃 / 碰 / 杠 / 胡，花牌自动补花，墙牌实时倒数。",
+      "scoringTitle": "诚实的计分",
+      "scoringBody": "牌局结束时，逐项列出每个成立的番种及其番数或分值，以及谁付给谁。",
+      "rulesetsTitle": "两套规则",
+      "rulesetsBody": "在香港麻将与国标麻将之间切换；教程的计分与策略会随你的选择而变。"
+    }
+  },
+  "seat": {
+    "you": "你",
+    "right": "下家",
+    "across": "对家",
+    "left": "上家",
+    "youAi": "你",
+    "rightAi": "下家（AI）",
+    "acrossAi": "对家（AI）",
+    "leftAi": "上家（AI）"
+  },
+  "wind": {
+    "east": "东风 (dōng fēng)",
+    "south": "南风 (nán fēng)",
+    "west": "西风 (xī fēng)",
+    "north": "北风 (běi fēng)"
+  },
+  "dragon": {
+    "red": "红中 (hóng zhōng)",
+    "green": "发财 (fā cái)",
+    "white": "白板 (bái bǎn)"
+  },
+  "suit": {
+    "dots": "筒 (tǒng)",
+    "bamboo": "条 (suǒ)",
+    "characters": "万 (wàn)"
+  },
+  "tile": {
+    "suit": "{{rank}}{{suit}}",
+    "flower": "{{name}}（花牌）",
+    "season": "{{name}}（季节）",
+    "faceDown": "暗置的牌"
+  },
+  "flower": {
+    "plum": "梅",
+    "orchid": "兰",
+    "chrysanthemum": "菊",
+    "bamboo": "竹"
+  },
+  "season": {
+    "spring": "春",
+    "summer": "夏",
+    "autumn": "秋",
+    "winter": "冬"
+  },
+  "table": {
+    "seatLine": "座位：{{wind}} {{windZh}} · 你是庄家（东）",
+    "newHand": "新一局",
+    "yourHand": "你的手牌",
+    "dealer": "庄家",
+    "turn": "出牌",
+    "flowers": "花牌",
+    "river": {
+      "noDiscards": "暂无弃牌",
+      "count": "{{name}} · {{count}}"
+    },
+    "hud": {
+      "roundWind": "圈风",
+      "wall": "墙牌",
+      "deadWall": "牌尾",
+      "turn": "轮到：",
+      "handOver": "本局结束",
+      "claimWindow": "鸣牌时机",
+      "aiThinking": "AI 思考中",
+      "current": "{{seat}}",
+      "currentAi": "{{seat}}（AI）"
+    },
+    "discardPile": "弃牌堆"
+  },
+  "hand": {
+    "declareWinSelfDraw": "宣告胡牌（自摸）",
+    "declareConcealedKong": "宣告暗杠",
+    "declareAddedKong": "宣告加杠",
+    "yourHandAria": "你的手牌",
+    "clickAgainToDiscard": "再次点击「{{tile}}」打出，或改选别的牌。",
+    "yourTurnPick": "轮到你了——选一张牌打出。"
+  },
+  "claim": {
+    "claim": "鸣牌 (míng pái)",
+    "pass": "过",
+    "win": "胡 (hú)",
+    "pung": "碰 (pèng)",
+    "kong": "杠 (gàng)",
+    "chow": "吃 (chī)"
+  },
+  "log": {
+    "youDeclaredWin": "你宣告胡牌（自摸）。",
+    "youDeclaredKong": "你宣告杠牌。",
+    "youWinSelfDraw": "你自摸胡牌。",
+    "seatWinsSelfDraw": "{{seat}}自摸胡牌。",
+    "seatClaims": "{{seat}}{{claimType}}。",
+    "youClaim": "你{{claimType}}。",
+    "title": "牌桌记录"
+  },
+  "score": {
+    "handOverEyebrow": "{{variant}} · 本局结束",
+    "exhaustiveDraw": "荒庄（流局）",
+    "win": "{{seat}}胡牌",
+    "wins": "{{seat}}胡牌",
+    "selfDrawSub": "自摸",
+    "wonOffDiscard": "胡{{seat}}打出的牌",
+    "drawBody": "墙牌摸完仍无人胡牌成局。本局不发生分数变动。",
+    "noPatterns": "没有成立的番种（鸡和/无番和）。",
+    "handTotal": "番种合计",
+    "flowersBonus": "花牌 / 额外",
+    "grandTotal": "总计",
+    "minimumToWin": "起胡线（{{value}} {{unit}}）",
+    "met": "已达到",
+    "notMet": "未达到",
+    "payment": "付分",
+    "losersPayEach": "其余 3 家各付 <0>{{amount}}</0>。",
+    "discarderPaysAll": "点炮者付 <0>{{amount}}</0>（点炮包付）。",
+    "discarderAndOthers": "点炮者付 <0>{{discarder}}</0>；另外两家各付 <1>{{others}}</1>。",
+    "winnerCollects": "胡牌者收 <0>{{amount}}</0>",
+    "limitCap": "（已封顶）",
+    "belowMinimumNote": "注：本副牌低于该规则的起胡线。引擎仍展示分项以供学习，但在真实牌桌上这无法宣告胡牌。AI 不会主动凑够起胡线（见「关于」→ AI 诚实说明）。",
+    "dealNewHand": "再来一局",
+    "unit": {
+      "faan": "番",
+      "points": "分"
+    },
+    "patternCount": "×{{count}}"
+  },
+  "about": {
+    "eyebrow": "关于本训练器",
+    "title": "它是什么，又不是什么",
+    "intro": "麻将训练器是面向两套真实规则的单局练习牌桌——香港 / 广东麻将与国标麻将（MCR / 国标）。它为学习而生：你与三位 AI 对手打完整的一局，并在结束时获得逐项的计分明细。",
+    "limitsTitle": "诚实的局限",
+    "limit1": "<0>单局，而非整场。</0>每盘只是一副牌。目前还没有庄家轮转、圈风推进，或跨局的累计分数。",
+    "limit2": "<0>AI 是陪练，而非高手。</0>它出牌合法且合理——保持低向听、有利时鸣牌、避免点出刚鸣过的牌——但它不会读你的弃牌来推断你的听牌，不会朝特定番种规划，也不会主动凑够起胡线。在国标中它可能进入低于 8 分起胡线的牌型而无法胡牌。",
+    "limit3": "<0>国标计分尚不完整。</0>引擎能识别常见番种，但并非全部 81 个番种，且仅实现了部分官方「不重复计分」规则。简单牌型总分正确；复杂且相互重叠的牌型只是近似值。香港的分值采用规则文档中记录的社交默认值，本身因牌桌而异。",
+    "artTitle": "牌面美术署名",
+    "artBody1": "牌面采用维基共享资源中的「MJ*.svg」斜视麻将牌组，作者为 Commons 用户 <0>Cangjie6</0>。",
+    "artBody2": "依据 <0>知识共享 署名-相同方式共享 4.0 国际（CC BY-SA 4.0）</0> 授权。图像原样使用。CC BY-SA 4.0 是一种「署名 + 相同方式共享」的著佐权许可——并非公有领域。",
+    "artSource": "来源分类：<0>SVG Oblique illustrations of Mahjong tiles</0>",
+    "rulesTitle": "规则来源",
+    "rulesBody": "规则、计分分值与策略取自本项目权威的「规则与策略」文档，该文档逐项通过网络核对 EMA 绿皮书（国标）、世界麻将组织番种表，以及香港计分参考资料。有争议或因牌桌而异的数值在学习页中按实标注，而非当作事实陈述。"
+  }
+}

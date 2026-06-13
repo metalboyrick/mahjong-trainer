@@ -4,8 +4,10 @@
  * Kong / self-draw-win actions for the human are surfaced as buttons above.
  */
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   legalActions,
+  ActionType,
   type GameState,
   type Action,
   type Tile as EngineTile,
@@ -23,6 +25,7 @@ export function PlayerHand({
   onDiscard: (tileId: number) => void;
   onAction: (action: Action) => void;
 }) {
+  const { t } = useTranslation('ui');
   const me = game.players[0]!;
   const myTurn = game.phase === 'toDiscard' && game.currentPlayer === 0;
   const legal = myTurn ? legalActions(game, 0) : [];
@@ -34,10 +37,10 @@ export function PlayerHand({
   }, [game.turn, game.phase, game.currentPlayer]);
 
   const canDiscard = (id: number) =>
-    legal.some((a) => a.type === 'discard' && a.tileId === id);
+    legal.some((a) => a.type === ActionType.Discard && a.tileId === id);
 
-  const kongActions = legal.filter((a) => a.type === 'declareKong');
-  const winAction = legal.find((a) => a.type === 'declareWin');
+  const kongActions = legal.filter((a) => a.type === ActionType.DeclareKong);
+  const winAction = legal.find((a) => a.type === ActionType.DeclareWin);
 
   const handleTileClick = (t: EngineTile) => {
     if (!myTurn || !canDiscard(t.id)) return;
@@ -63,7 +66,7 @@ export function PlayerHand({
               className="btn-primary animate-glow-pulse"
               onClick={() => onAction(winAction)}
             >
-              Declare Win (self-draw)
+              {t('hand.declareWinSelfDraw')}
             </button>
           )}
           {kongActions.map((a, i) => (
@@ -73,13 +76,15 @@ export function PlayerHand({
               className="btn-ghost text-sm"
               onClick={() => onAction(a)}
             >
-              Declare {a.type === 'declareKong' && a.kind === 'concealed' ? 'concealed' : 'added'} kong
+              {a.type === ActionType.DeclareKong && a.kind === 'concealed'
+                ? t('hand.declareConcealedKong')
+                : t('hand.declareAddedKong')}
             </button>
           ))}
           {me.flowers.length > 0 && (
             <div className="flex items-center gap-1 rounded-full bg-black/20 px-2 py-1">
               <span className="text-[10px] uppercase tracking-wider text-bone-300/50">
-                Flowers
+                {t('table.flowers')}
               </span>
               {me.flowers.map((f) => (
                 <Tile key={f.id} kind={f.kind} size="xs" />
@@ -93,7 +98,7 @@ export function PlayerHand({
         <div
           className="mx-auto flex w-max items-end justify-center gap-1 rounded-2xl bg-black/25 px-3 py-3 shadow-[inset_0_2px_8px_rgba(0,0,0,0.4)] sm:gap-1.5"
           role="group"
-          aria-label="Your hand"
+          aria-label={t('hand.yourHandAria')}
         >
           {me.hand.map((t) => {
             const playable = canDiscard(t.id);
@@ -115,8 +120,10 @@ export function PlayerHand({
       <p className="h-5 text-center text-sm text-bone-300/70" aria-live="polite">
         {myTurn
           ? selected !== null
-            ? `Click ${tileName(me.hand.find((t) => t.id === selected)!.kind)} again to discard, or pick another tile.`
-            : 'Your turn — pick a tile to discard.'
+            ? t('hand.clickAgainToDiscard', {
+                tile: tileName(me.hand.find((ht) => ht.id === selected)!.kind, t),
+              })
+            : t('hand.yourTurnPick')
           : ' '}
       </p>
     </div>

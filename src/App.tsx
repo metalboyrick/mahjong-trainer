@@ -7,6 +7,7 @@
  * useGameController hook; this file is composition only.
  */
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { Variant } from './engine';
 import { NavBar } from './ui/NavBar';
 import { Home } from './ui/Home';
@@ -17,6 +18,7 @@ import { About } from './ui/About';
 export type View = 'home' | 'play' | 'learn' | 'about';
 
 function App() {
+  const { t } = useTranslation('ui');
   const [view, setView] = useState<View>('home');
   const [variant, setVariant] = useState<Variant>('hk');
 
@@ -37,8 +39,7 @@ function App() {
       </main>
 
       <footer className="border-t border-bone-300/10 px-6 py-5 text-center text-xs text-bone-300/50">
-        Tiles by Cangjie6 (Wikimedia Commons), CC BY-SA 4.0. A practice trainer — see About for what
-        the engine does and doesn&rsquo;t do.
+        {t('footer.credit')}
       </footer>
     </div>
   );

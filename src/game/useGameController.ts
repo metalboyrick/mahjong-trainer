@@ -16,11 +16,13 @@
  * for the live table.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import i18n from '../i18n';
 import {
   createGame,
   applyAction,
   legalActions,
   chooseAction,
+  ActionType,
   type GameState,
   type Action,
   type Variant,
@@ -31,7 +33,6 @@ import {
 export interface ClaimOption {
   readonly type: 'win' | 'pung' | 'kong' | 'chow';
   readonly action: Action; // the exact legal claim action to dispatch
-  readonly label: string;
 }
 
 export interface ControllerState {
@@ -113,7 +114,7 @@ export function useGameController(initialVariant: Variant) {
       const g = gameRef.current;
       if (g.phase !== 'toDiscard' || g.currentPlayer !== 0) return;
       const legal = legalActions(g, 0);
-      const act = legal.find((a) => a.type === 'discard' && a.tileId === tileId);
+      const act = legal.find((a) => a.type === ActionType.Discard && a.tileId === tileId);
       if (!act) return;
       commit(applyAction(g, act));
     },
@@ -127,8 +128,8 @@ export function useGameController(initialVariant: Variant) {
       const legal = legalActions(g, 0);
       const ok = legal.some((a) => JSON.stringify(a) === JSON.stringify(action));
       if (!ok) return;
-      if (action.type === 'declareWin') pushLog('You declared a win (self-draw).');
-      if (action.type === 'declareKong') pushLog('You declared a kong.');
+      if (action.type === ActionType.DeclareWin) pushLog(i18n.t('ui:log.youDeclaredWin'));
+      if (action.type === ActionType.DeclareKong) pushLog(i18n.t('ui:log.youDeclaredKong'));
       commit(applyAction(g, action));
     },
     [commit, pushLog],
@@ -148,25 +149,34 @@ export function useGameController(initialVariant: Variant) {
         const legal = legalActions(g, pid);
         if (legal.length === 0) continue;
         const act = chooseAction(g, pid, legal);
-        if (act.type === 'claim' || act.type === 'pass') {
-          if (act.type === 'claim') {
-            pushLog(`${seatName(pid)} claims ${act.claim.type}.`);
+        if (act.type === ActionType.Claim || act.type === ActionType.Pass) {
+          if (act.type === ActionType.Claim) {
+            pushLog(
+              i18n.t('ui:log.seatClaims', {
+                seat: seatName(pid),
+                claimType: i18n.t(`ui:claim.${act.claim.type}`),
+              }),
+            );
           }
           g = applyAction(g, act);
         }
       }
 
       // Human's choice.
-      if (humanClaim && humanClaim.type === 'claim') {
-        pushLog(`You claim ${(humanClaim.claim as PendingClaim).type}.`);
+      if (humanClaim && humanClaim.type === ActionType.Claim) {
+        pushLog(
+          i18n.t('ui:log.youClaim', {
+            claimType: i18n.t(`ui:claim.${(humanClaim.claim as PendingClaim).type}`),
+          }),
+        );
         g = applyAction(g, humanClaim);
       } else {
         // Pass for the human.
-        const passLegal = legalActions(g, 0).find((a) => a.type === 'pass');
+        const passLegal = legalActions(g, 0).find((a) => a.type === ActionType.Pass);
         if (passLegal) g = applyAction(g, passLegal);
       }
 
-      g = applyAction(g, { type: 'resolveClaims' });
+      g = applyAction(g, { type: ActionType.ResolveClaims });
       commit(g);
     },
     [commit, pushLog],
@@ -194,8 +204,12 @@ export function useGameController(initialVariant: Variant) {
         const legal = legalActions(cur, cur.currentPlayer);
         if (legal.length === 0) return;
         const act = chooseAction(cur, cur.currentPlayer, legal);
-        if (act.type === 'declareWin') {
-          pushLog(`${seatName(cur.currentPlayer)} wins by self-draw.`);
+        if (act.type === ActionType.DeclareWin) {
+          pushLog(
+            cur.currentPlayer === 0
+              ? i18n.t('ui:log.youWinSelfDraw')
+              : i18n.t('ui:log.seatWinsSelfDraw', { seat: seatName(cur.currentPlayer) }),
+          );
         }
         commit(applyAction(cur, act));
       }, AI_TURN_DELAY);
@@ -207,7 +221,7 @@ export function useGameController(initialVariant: Variant) {
     if (g.phase === 'toDraw' && g.currentPlayer === 0) {
       setAiThinking(false);
       const legal = legalActions(g, 0);
-      const draw = legal.find((a) => a.type === 'draw');
+      const draw = legal.find((a) => a.type === ActionType.Draw);
       if (draw) {
         const t = window.setTimeout(() => commit(applyAction(gameRef.current, draw)), 120);
         timers.current.push(t);
@@ -225,7 +239,7 @@ export function useGameController(initialVariant: Variant) {
     if (g.phase === 'awaitingClaims') {
       setAiThinking(false);
       const humanLegal = legalActions(g, 0);
-      const claimActs = humanLegal.filter((a) => a.type === 'claim');
+      const claimActs = humanLegal.filter((a) => a.type === ActionType.Claim);
 
       if (claimActs.length === 0) {
         // Human has no claim — resolve immediately (AI-only window).
@@ -236,8 +250,8 @@ export function useGameController(initialVariant: Variant) {
 
       // Open a timed window for the human.
       const opts: ClaimOption[] = claimActs.map((a) => {
-        const claim = (a as Extract<Action, { type: 'claim' }>).claim;
-        return { type: claim.type, action: a, label: claimLabel(claim) };
+        const claim = (a as Extract<Action, { type: ActionType.Claim }>).claim;
+        return { type: claim.type, action: a };
       });
       // Dedup chow labels that map to identical text but different tiles.
       setClaimOptions(opts);
@@ -294,18 +308,7 @@ export function useGameController(initialVariant: Variant) {
 }
 
 function seatName(id: number): string {
-  return ['You', 'Right (AI)', 'Across (AI)', 'Left (AI)'][id] ?? `Seat ${id}`;
-}
-
-function claimLabel(claim: PendingClaim): string {
-  switch (claim.type) {
-    case 'win':
-      return 'Win';
-    case 'pung':
-      return 'Pung';
-    case 'kong':
-      return 'Kong';
-    case 'chow':
-      return 'Chow';
-  }
+  const keys = ['seat.youAi', 'seat.rightAi', 'seat.acrossAi', 'seat.leftAi'];
+  const key = keys[id];
+  return key ? i18n.t(`ui:${key}`) : `#${id}`;
 }

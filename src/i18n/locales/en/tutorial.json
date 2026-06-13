@@ -1,0 +1,151 @@
+{
+  "header": {
+    "eyebrow": "Learn mahjong",
+    "title": "From your first tile to a winning hand",
+    "intro": "Mahjong is a four-player tile game. Your goal is to collect 14 tiles that form four sets plus one pair. This guide walks you through every concept in order — tiles, sets, turns, winning, scoring, strategy — with real tiles throughout. Pick a variant; the scoring and strategy sections follow your choice."
+  },
+  "nav": {
+    "back": "Back",
+    "done": "Done"
+  },
+  "sections": {
+    "tiles": "The tiles",
+    "melds": "Sets: chow, pung, kong",
+    "flow": "How a hand flows",
+    "winning": "Winning shapes",
+    "scoring": "Scoring",
+    "strategy": "Strategy"
+  },
+  "tiles": {
+    "lead": "A mahjong set has 144 tiles. There are three numbered suits (like three suits in cards), two kinds of honor tile, and eight bonus tiles. Learn to read the three suits first — everything else builds on them.",
+    "dotsLabel": "Dots 筒 (tǒng)",
+    "dotsCaption": "Circles, 1–9. There are four identical copies of every tile in the set.",
+    "bambooLabel": "Bamboo 索 (suǒ)",
+    "bambooCaption": "Sticks, 1–9. The 1-bamboo tile shows a bird instead of a stick.",
+    "charsLabel": "Characters 萬 (wàn)",
+    "charsCaption": "The Chinese numeral 萬 (wàn, ten thousand), 1–9.",
+    "windsLabel": "Winds 風 (fēng)",
+    "windsCaption": "East 東 (dōng), South 南 (nán), West 西 (xī), North 北 (běi). Wind tiles cannot form sequences — they only make triplets.",
+    "dragonsLabel": "Dragons 箭 (jiàn)",
+    "dragonsCaption": "Red 中 (zhōng), Green 發 (fā), White 白 (bái). Like winds, dragons are honor tiles — they only form triplets, never sequences.",
+    "bonusLabel": "Flowers & seasons (bonus tiles)",
+    "bonusCaption": "Plum / Orchid / Chrysanthemum / Bamboo and Spring / Summer / Autumn / Winter — one of each, eight total. They are <0>not part of your hand</0>: whenever you draw one, set it aside face-up and immediately draw a replacement tile. How they score differs by variant (see Scoring).",
+    "note": "<0>Terminals</0> are the 1s and 9s of each suit. <1>Simples</1> are 2–8. <2>Honors</2> are winds and dragons. This terminal/honor distinction affects scoring in both variants, so it is worth noting early."
+  },
+  "melds": {
+    "lead": "A winning hand is built from exactly four <0>sets</0> (also called melds) plus one <1>pair</1>. A set is a group of tiles that fits one of the three shapes below. You build sets either by drawing tiles from the wall or by claiming a tile another player has just discarded.",
+    "chowLabel": "Chow 吃 (chī) / 順子 (shùn zi) — a sequence",
+    "chowCaption": "Three consecutive tiles of the <0>same suit</0>. For example: 3-4-5 of Dots, or 7-8-9 of Bamboo. You can only claim a discard to form a chow if you are the player <1>immediately to the discarder's left</1>.",
+    "pungLabel": "Pung 碰 (pèng) / 刻子 (kè zi) — a triplet",
+    "pungCaption": "Three identical tiles. For example: three Red Dragons 中 (zhōng). You can claim a discard to form a pung from <0>any</0> player's discard, regardless of your seat.",
+    "kongLabel": "Kong 槓 (gàng) — a quad",
+    "kongCaption": "Four identical tiles. A kong counts as one set in your hand, and whenever you declare one you immediately draw a replacement tile from the back of the wall.",
+    "pairLabel": "Pair 對子 (duì zi) — the eyes",
+    "pairCaption": "Two identical tiles. Every standard winning hand has exactly one pair. The pair is sometimes called the 'eyes' of the hand.",
+    "note": "<0>Kong types affect scoring.</0> A <1>concealed kong 暗槓 (àn gàng)</1> — where you drew all four tiles yourself — is worth more than an <2>exposed kong 明槓 (míng gàng)</2> — made by claiming a discard or upgrading a triplet. Also, declaring a kong reveals information about your hand and the 4th tile can be 'robbed' by an opponent if it completes their winning hand — so declare kongs with care."
+  },
+  "flow": {
+    "lead": "Four players sit at compass positions — East 東 (dōng), South 南 (nán), West 西 (xī), North 北 (běi). East is the <0>dealer 莊家 (zhuāng jiā)</0>. Play proceeds counter-clockwise (to the right on screen). On your turn you draw one tile, then discard one — unless the tile you drew completes your winning hand.",
+    "step1Title": "Draw or claim",
+    "step1Body": "Either take the next tile from the face-down wall, or claim the tile the previous player just discarded to complete one of your sets.",
+    "step2Title": "Flower replacement 補花 (bǔ huā)",
+    "step2Body": "If you draw a flower or season tile, set it aside face-up immediately and draw a replacement from the back of the wall. This trainer does it for you automatically.",
+    "step3Title": "Discard",
+    "step3Body": "Choose one tile from your hand to throw face-up into the discard pile. The other three players each get a brief chance to claim it before the next player draws.",
+    "step4Title": "Claims — who can take what",
+    "step4Body": "A winning claim beats a pung or kong claim, which beats a chow claim. A chow can only be claimed by the player immediately to the discarder's left. If nobody claims the tile, play continues and the next player draws from the wall.",
+    "step5Title": "Win 和牌 (hú pái)",
+    "step5Body": "Declare a win when you hold four sets plus a pair (or a recognized special hand) AND your hand meets the variant's minimum score. You can win on a tile you draw yourself (self-draw 自摸, zì mō) or on a tile another player discards.",
+    "note": "<0>No riichi, no furiten — these are not Japanese mahjong.</0> In Hong Kong and Chinese Official mahjong there is no 'riichi' declaration that locks your hand, and nothing prevents you from winning on a tile you previously discarded. The only 'you cannot win' rule is failing to reach the variant minimum score."
+  },
+  "winning": {
+    "lead": "The standard winning hand is <0>four sets plus one pair</0> = 14 tiles total. There are also two famous special shapes every player should know.",
+    "standardLabel": "Standard: 4 sets + pair",
+    "standardCaption": "Example: two chows, two pungs, and a Green-Dragon pair 發 (fā). Any combination of chows, pungs, and kongs is valid as long as you have exactly four sets and one pair.",
+    "sevenPairsLabel": "Seven Pairs 七對 (qī duì)",
+    "sevenPairsCaption": "Seven distinct pairs, all drawn yourself with no claimed sets. For example: a pair of 3-Dots, a pair of 7-Bamboo, a pair of East Wind 東 (dōng)… and four more.",
+    "thirteenLabel": "Thirteen Orphans 十三幺 (shí sān yāo)",
+    "thirteenCaption": "One copy each of the 1 and 9 of every suit (six tiles) plus one copy each of all four winds and all three dragons (seven tiles) — thirteen different tiles total — plus one duplicate of any one of those thirteen tiles."
+  },
+  "scoring": {
+    "patternHeader": "Pattern",
+    "nameHeader": "Name",
+    "hk": {
+      "lead": "Hong Kong mahjong scores in <0>faan 番 (fān)</0>. You must reach the table minimum — this trainer uses the common <1>3-faan</1> minimum — or you cannot declare a win at all. Once you win, the faan count is converted to payment units using a doubling table, capped at the limit (10 faan here).",
+      "note": "HK mahjong has no single official ruleset. The values below are the documented social default from the project rules document. The minimum (1 / 3 / 5), the cap (8 / 10 / 13), and the faan-to-units curve all vary by table and are configurable.",
+      "flowerNote": "<0>Flowers score directly</0> in HK: a flower or season tile matching your seat wind is +1 faan each; having no flower tiles at all is +1 faan.",
+      "paymentNote": "<0>Payment:</0> when you win on a discard, the discarder pays the full amount (discarder-pays-all). When you win by self-draw, all three opponents each pay. If the dealer is involved, that player's share doubles.",
+      "rows": {
+        "all_chows": "All Chows 平糊 (píng hú)",
+        "concealed": "Fully Concealed 門前清 (mén qián qīng)",
+        "self_draw": "Self-Draw 自摸 (zì mō)",
+        "dragon_pung": "Dragon Pung 箭刻 (jiàn kè) (each)",
+        "wind_pung": "Seat / Round Wind Pung 門風刻 (mén fēng kè)",
+        "half_flush": "Half Flush 混一色 (hùn yī sè)",
+        "all_triplets": "All Triplets 對對糊 (duì duì hú)",
+        "small_three_dragons": "Small Three Dragons 小三元 (xiǎo sān yuán)",
+        "full_flush": "Full Flush 清一色 (qīng yī sè)",
+        "seven_pairs": "Seven Pairs 七對 (qī duì)",
+        "great_three_dragons": "Great Three Dragons 大三元 (dà sān yuán)",
+        "thirteen_orphans": "Thirteen Orphans 十三幺 (shí sān yāo)"
+      },
+      "limit": "limit"
+    },
+    "mcr": {
+      "lead": "Chinese Official (MCR / 国标, guóbiāo) scores in <0>points</0> from a fixed table of 81 scoring patterns. The minimum to win is <1>8 points</1>, and — critically — <2>flower tiles do not count toward that 8</2>. You must reach 8 from real hand patterns first; flower points are added only after your hand is already legal.",
+      "note": "MCR is a single, stable competition standard (issued by China's State Sports Administration in 1998, adopted by the World Mahjong Organization). The point values are authoritative — unlike HK, there is no house variation to configure.",
+      "paymentNote": "<0>Payment formula:</0> let P be the hand's total points. On a discard win, the discarder pays P+8 and each of the other two players pays 8. On a self-draw win, all three opponents each pay P+8. There is no dealer bonus in MCR.",
+      "scopeNote": "Honest scope note: this trainer's engine implements the common MCR patterns but not the full 81-pattern roster or the complete exclusion ('non-repeat') rules, so totals for hands with many overlapping patterns are approximate. Simple hands score correctly. See About.",
+      "rows": {
+        "big_four_winds": "Big Four Winds 大四喜 (dà sì xǐ)",
+        "big_three_dragons": "Big Three Dragons 大三元 (dà sān yuán)",
+        "thirteen_orphans": "Thirteen Orphans 十三幺 (shí sān yāo)",
+        "four_concealed_pungs": "Four Concealed Pungs 四暗刻 (sì àn kè)",
+        "full_flush": "Full Flush 清一色 (qīng yī sè)",
+        "seven_pairs": "Seven Pairs 七對 (qī duì)",
+        "pure_straight": "Pure Straight 清龍 (qīng lóng)",
+        "all_pungs": "All Pungs 碰碰和 (pèng pèng hú)",
+        "half_flush": "Half Flush 混一色 (hùn yī sè)",
+        "all_chows": "All Chows 平和 (píng hé)",
+        "dragon_pung": "Dragon Pung 箭刻 (jiàn kè)",
+        "chicken_hand": "Chicken Hand 無番和 (wú fān hú) (floor)",
+        "flower": "Flower Tile 花牌 (huā pái) (each)"
+      },
+      "chickenNote": "only when nothing else scores",
+      "flowerRowNote": "does NOT count toward the 8-point minimum"
+    }
+  },
+  "strategy": {
+    "lead": "Strategy advice below is drawn from the project rules document and is specific to <0>{{variant}}</0>. The single biggest beginner mistake in both variants is building a hand that looks complete but does not reach the minimum score and cannot legally be declared a win.",
+    "hk": {
+      "item1Title": "The minimum score controls everything",
+      "item1Body": "At a 3-faan minimum, a plain All-Chows hand 平糊 (píng hú) plus self-draw 自摸 (zì mō) reaches exactly 2 faan — one short. Always aim toward at least one 3-faan engine from the start: a <0>half flush 混一色 (hùn yī sè, 3)</0>, <1>all triplets 對對糊 (duì duì hú, 3)</1>, or full flush.",
+      "item2Title": "Fast and cheap often beats the big hand",
+      "item2Body": "With the discarder-pays-all rule and the dealer-doubles rule, winning quickly with a legal 3-faan hand denies your opponents points and rotates the deal. Only chase a full flush 清一色 (qīng yī sè, 7) when you draw into it in the first few turns.",
+      "item3Title": "Honor tiles are currency",
+      "item3Body": "Dragon pungs 箭刻 (jiàn kè) and your seat or round wind pungs 門風刻 (mén fēng kè) each add +1 faan and they stack. A Small Three Dragons hand 小三元 (xiǎo sān yuán) clears the minimum on its own at 5 faan.",
+      "item4Title": "Defense means reading discards",
+      "item4Body": "There is no 'furiten' lock in HK mahjong, so discard reading is your entire defensive toolkit. If a player stops discarding tiles of one suit, suspect they are building a flush — stop feeding that suit. When someone claims a pung of a dragon tile, they may be heading for a 大三元 (dà sān yuán) or 大四喜 (dà sì xǐ) limit hand.",
+      "item5Title": "Respect the dealer's position",
+      "item5Body": "Because the dealer both pays and collects double, it is worth extra effort both to defend against a dealer win and to press your advantage on your own dealer turn."
+    },
+    "mcr": {
+      "item1Title": "8 points is a real wall",
+      "item1Body": "Many hands that look complete score only 0–4 points and cannot be declared. Memorise 4–5 reliable 'road to 8' templates: <0>All Pungs 碰碰和 (pèng pèng hú, 6)</0>, <1>Half Flush 混一色 (hùn yī sè, 6)</1>, <2>Pure Straight 清龍 (qīng lóng, 16)</2>, Mixed Triple Chow 三色三同顺 (sān sè sān tóng shùn, 8), Melded Hand 全求人 (quán qiú rén, 6).",
+      "item2Title": "Chicken Hand is your floor, not your plan",
+      "item2Body": "<0>Chicken Hand 無番和 (wú fān hú, 8)</0> exists so that a legal hand with no scoring patterns can still reach the 8-point minimum — but a hand that can only make Chicken Hand is a weak hand. Aim higher from the start.",
+      "item3Title": "MCR rewards structure",
+      "item3Body": "Shifted sets (Pure Shifted Chows 一色三步高 (yī sè sān bù gāo, 16), Mixed Triple Chow 三色三同顺 (sān sè sān tóng shùn, 8)) and straights (Pure Straight 清龍 (qīng lóng, 16)) are high value for achievable shapes. Steer your draws toward these patterns early.",
+      "item4Title": "Concealment pays explicitly",
+      "item4Body": "Concealed Hand 門前清 (mén qián qīng, 2), Fully Concealed 不求人 (bù qiú rén, 4), and Four Concealed Pungs 四暗刻 (sì àn kè, 64) all reward keeping your hand closed. Weigh the tempo cost of not claiming a set against the scoring points you would give up.",
+      "item5Title": "Defense scales with hand size",
+      "item5Body": "MCR has no dealer bonus and payoffs are symmetric, but a player who discards into a 64-point hand pays 72 total. Stop feeding any player who has claimed honor tile pungs or is visibly building a one-suit hand — those are the 64–88 point threats."
+    },
+    "mistakesTitle": "Common beginner mistakes (both variants)",
+    "mistake1": "Completing 14 tiles but not reaching the variant minimum — the hand looks done but cannot be declared.",
+    "mistake2": "Thinking you cannot win on a tile you previously discarded — this rule (furiten) does not exist in HK or MCR mahjong.",
+    "mistake3": "Claiming too many chows and pungs, which destroys the concealment bonus from 門前清 (mén qián qīng) and 不求人 (bù qiú rén).",
+    "mistake4": "Declaring a kong carelessly — it exposes what tiles you hold, can be robbed (抢槓, qiǎng gàng), and draws from the back of the wall.",
+    "mistake5": "Ignoring which seat and round wind you are playing — this determines which wind pung tiles score for you."
+  }
+}
