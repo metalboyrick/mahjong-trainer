@@ -1,0 +1,179 @@
+{
+  "appName": "Mahjong Trainer",
+  "homeAria": "Beranda Mahjong Trainer",
+  "nav": {
+    "home": "Beranda",
+    "play": "Main",
+    "learn": "Belajar",
+    "about": "Tentang"
+  },
+  "variant": {
+    "hk": "Hong Kong",
+    "mcr": "Standar Tiongkok",
+    "hkBadge": "Hong Kong 香港",
+    "mcrBadge": "Standar Tiongkok 国标"
+  },
+  "footer": {
+    "credit": "Ubin oleh Cangjie6 (Wikimedia Commons), CC BY-SA 4.0. Sebuah pelatih latihan — lihat Tentang untuk apa yang dilakukan dan tidak dilakukan mesin ini."
+  },
+  "language": {
+    "label": "Bahasa",
+    "aria": "Pilih bahasa"
+  },
+  "home": {
+    "eyebrow": "Meja tenang untuk belajar",
+    "title": "Pelajari mahjong sebagaimana ia benar-benar dimainkan.",
+    "intro": "Duduklah bersama tiga lawan AI dan mainkan satu tangan nyata mahjong Hong Kong atau Standar Tiongkok — lengkap dengan ambil, buang, klaim, dan penilaian — lalu pelajari aturan dan strateginya dengan ubin asli di depan Anda.",
+    "playCta": "Main satu tangan",
+    "learnCta": "Pelajari aturannya",
+    "chooseRuleset": "Pilih set aturan Anda",
+    "hkBlurb": "Penilaian faan, minimum 3 faan, permainan sosial yang cepat. Cocok untuk dopamin pertama.",
+    "mcrBlurb": "Standar kompetisi 1998. Minimum 8 poin dan satu tabel poin yang baku.",
+    "handCaption": "Sebuah tangan lengkap: dua chow, dua pung, dan pasangan mata.",
+    "features": {
+      "playTitle": "Mainkan satu tangan penuh",
+      "playBody": "Ambil, buang, klaim pung / kong / chow / menang, dengan bunga digantikan otomatis dan tembok menghitung mundur.",
+      "scoringTitle": "Penilaian yang jujur",
+      "scoringBody": "Di akhir tangan, setiap pola yang muncul dirinci beserta faan atau poinnya dan siapa membayar siapa.",
+      "rulesetsTitle": "Kedua set aturan",
+      "rulesetsBody": "Beralih antara Hong Kong dan Standar Tiongkok; penilaian dan strategi tutorial mengikuti pilihan Anda."
+    }
+  },
+  "seat": {
+    "you": "Anda",
+    "right": "Kanan",
+    "across": "Seberang",
+    "left": "Kiri",
+    "youAi": "Anda",
+    "rightAi": "Kanan (AI)",
+    "acrossAi": "Seberang (AI)",
+    "leftAi": "Kiri (AI)"
+  },
+  "wind": {
+    "east": "Angin Timur",
+    "south": "Angin Selatan",
+    "west": "Angin Barat",
+    "north": "Angin Utara"
+  },
+  "dragon": {
+    "red": "Naga Merah",
+    "green": "Naga Hijau",
+    "white": "Naga Putih"
+  },
+  "suit": {
+    "dots": "Lingkaran",
+    "bamboo": "Bambu",
+    "characters": "Aksara"
+  },
+  "tile": {
+    "suit": "{{rank}} {{suit}}",
+    "flower": "{{name}} (bunga)",
+    "season": "{{name}} (musim)",
+    "faceDown": "Ubin tertutup"
+  },
+  "flower": {
+    "plum": "Plum",
+    "orchid": "Anggrek",
+    "chrysanthemum": "Krisan",
+    "bamboo": "Bambu"
+  },
+  "season": {
+    "spring": "Musim Semi",
+    "summer": "Musim Panas",
+    "autumn": "Musim Gugur",
+    "winter": "Musim Dingin"
+  },
+  "table": {
+    "seatLine": "Tempat duduk: {{wind}} {{windZh}} · Anda adalah pemain pertama (Timur)",
+    "newHand": "Tangan baru",
+    "yourHand": "Tangan Anda",
+    "dealer": "Pemain pertama",
+    "turn": "Giliran",
+    "flowers": "Bunga",
+    "river": {
+      "noDiscards": "belum ada buangan",
+      "count": "{{name}} · {{count}}"
+    },
+    "hud": {
+      "roundWind": "Angin babak",
+      "wall": "Tembok",
+      "deadWall": "Tembok mati",
+      "turn": "Giliran:",
+      "handOver": "Tangan selesai",
+      "claimWindow": "Jendela klaim",
+      "aiThinking": "AI sedang berpikir",
+      "current": "{{seat}}",
+      "currentAi": "{{seat}} (AI)"
+    },
+    "discardPile": "Tumpukan buangan"
+  },
+  "hand": {
+    "declareWinSelfDraw": "Nyatakan Menang (ambil sendiri)",
+    "declareConcealedKong": "Nyatakan kong tertutup",
+    "declareAddedKong": "Nyatakan kong tambahan",
+    "yourHandAria": "Tangan Anda",
+    "clickAgainToDiscard": "Klik {{tile}} sekali lagi untuk membuangnya, atau pilih ubin lain.",
+    "yourTurnPick": "Giliran Anda — pilih ubin untuk dibuang."
+  },
+  "claim": {
+    "claim": "Klaim",
+    "pass": "Lewati",
+    "win": "Menang",
+    "pung": "Pung",
+    "kong": "Kong",
+    "chow": "Chow"
+  },
+  "log": {
+    "youDeclaredWin": "Anda menyatakan menang (ambil sendiri).",
+    "youDeclaredKong": "Anda menyatakan kong.",
+    "youWinSelfDraw": "Anda menang dengan ambil sendiri.",
+    "seatWinsSelfDraw": "{{seat}} menang dengan ambil sendiri.",
+    "seatClaims": "{{seat}} mengklaim {{claimType}}.",
+    "youClaim": "Anda mengklaim {{claimType}}.",
+    "title": "Catatan meja"
+  },
+  "score": {
+    "handOverEyebrow": "{{variant}} · Tangan selesai",
+    "exhaustiveDraw": "Seri (tembok habis)",
+    "win": "{{seat}} menang",
+    "wins": "{{seat}} menang",
+    "selfDrawSub": "Ambil sendiri (自摸)",
+    "wonOffDiscard": "Menang dari buangan {{seat}}",
+    "drawBody": "Tembok habis sebelum ada yang menyelesaikan tangan yang sah. Tidak ada poin yang berpindah.",
+    "noPatterns": "Tidak ada pola bernama yang muncul (tangan kosong/polos).",
+    "handTotal": "Total tangan",
+    "flowersBonus": "Bunga / bonus",
+    "grandTotal": "Total keseluruhan",
+    "minimumToWin": "Minimum untuk menang ({{value}} {{unit}})",
+    "met": "Terpenuhi",
+    "notMet": "TIDAK terpenuhi",
+    "payment": "Pembayaran",
+    "losersPayEach": "Masing-masing dari 3 pihak yang kalah membayar <0>{{amount}}</0>.",
+    "discarderPaysAll": "Pembuang ubin membayar <0>{{amount}}</0> (pembuang bayar semua).",
+    "discarderAndOthers": "Pembuang membayar <0>{{discarder}}</0>; dua pemain lain membayar <1>{{others}}</1> masing-masing.",
+    "winnerCollects": "Pemenang menerima <0>{{amount}}</0>",
+    "limitCap": "(batas maksimum diterapkan)",
+    "belowMinimumNote": "Catatan: tangan ini di bawah minimum varian. Mesin tetap menampilkan rinciannya untuk pembelajaran, tetapi di meja sungguhan ini tidak bisa dinyatakan menang. AI tidak mengarahkan ke minimum (lihat Tentang → kejujuran AI).",
+    "dealNewHand": "Bagikan tangan baru",
+    "unit": {
+      "faan": "faan",
+      "points": "poin"
+    },
+    "patternCount": "×{{count}}"
+  },
+  "about": {
+    "eyebrow": "Tentang pelatih ini",
+    "title": "Apa ini, dan apa yang bukan",
+    "intro": "Mahjong Trainer adalah meja latihan satu-tangan untuk dua set aturan nyata — mahjong Hong Kong / Kanton dan Standar Tiongkok (MCR / 国标). Dibuat untuk belajar: Anda memainkan satu tangan penuh melawan tiga lawan AI dan mendapat rincian penilaian di akhir.",
+    "limitsTitle": "Keterbatasan yang jujur",
+    "limit1": "<0>Satu tangan, bukan satu pertandingan.</0> Setiap permainan adalah satu tangan. Belum ada rotasi pemain pertama, pergantian angin, atau skor kumulatif antar tangan.",
+    "limit2": "<0>AI adalah lawan latih, bukan pakar.</0> Ia bermain secara sah dan masuk akal — menjaga shanten-nya rendah, mengklaim bila menguntungkan, menghindari memberi ubin yang baru saja di-meld — tetapi ia tidak membaca buangan Anda untuk menebak tunggu Anda, tidak merencanakan pola penilaian tertentu, dan tidak mengarahkan ke minimum varian. Dalam MCR ia bisa mencapai bentuk di bawah minimum 8 poin dan tak bisa menang.",
+    "limit3": "<0>Penilaian MCR masih sebagian.</0> Mesin mengenali pola-pola umum tetapi belum seluruh daftar 81 fan, dan hanya menerapkan sebagian aturan eksklusi resmi (non-pengulangan). Untuk tangan sederhana totalnya benar; untuk tangan kompleks yang tumpang tindih hasilnya adalah perkiraan. Nilai Hong Kong mengikuti default sosial yang terdokumentasi dalam dokumen aturan dan memang bervariasi antar meja.",
+    "artTitle": "Kredit gambar ubin",
+    "artBody1": "Wajah ubin adalah set ubin mahjong miring “MJ*.svg” dari Wikimedia Commons, dibuat oleh pengguna Commons <0>Cangjie6</0>.",
+    "artBody2": "Berlisensi <0>Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</0>. Gambar digunakan apa adanya. CC BY-SA 4.0 adalah lisensi copyleft atribusi + berbagi-serupa — bukan domain publik.",
+    "artSource": "Kategori sumber: <0>SVG Oblique illustrations of Mahjong tiles</0>",
+    "rulesTitle": "Sumber aturan",
+    "rulesBody": "Aturan, nilai penilaian, dan strategi diambil dari dokumen aturan-dan-strategi otoritatif proyek ini, yang memverifikasi setiap nilai melalui web terhadap EMA Green Book (MCR), daftar fan World Mahjong Organization, dan rujukan penilaian Hong Kong. Nilai yang diperdebatkan atau bervariasi antar meja ditandai sebagaimana adanya di halaman belajar, bukan dinyatakan sebagai fakta."
+  }
+}

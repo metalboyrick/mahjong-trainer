@@ -3,6 +3,7 @@
  * recent discard (pung / kong / chow / win). A countdown bar shows the
  * remaining decision time; passing (or letting it elapse) continues play.
  */
+import { useTranslation } from 'react-i18next';
 import type { Action, GameState } from '../../engine';
 import type { ClaimOption } from '../../game/useGameController';
 import { Tile } from '../tiles/Tile';
@@ -22,6 +23,7 @@ export function ClaimBar({
   onClaim: (a: Action) => void;
   onPass: () => void;
 }) {
+  const { t } = useTranslation('ui');
   if (options.length === 0) return null;
   const discard = game.lastDiscard?.tile;
   const sorted = [...options].sort((a, b) => TYPE_ORDER[a.type]! - TYPE_ORDER[b.type]!);
@@ -41,7 +43,7 @@ export function ClaimBar({
           <div className="flex items-center gap-3">
             {discard && (
               <div className="flex items-center gap-2">
-                <span className="text-sm text-bone-300/70">Claim</span>
+                <span className="text-sm text-bone-300/70">{t('claim.claim')}</span>
                 <Tile kind={discard.kind} size="sm" highlight />
               </div>
             )}
@@ -55,14 +57,14 @@ export function ClaimBar({
                 className={o.type === 'win' ? 'btn-primary animate-glow-pulse' : 'btn-ghost'}
                 onClick={() => onClaim(o.action)}
               >
-                {o.label}
+                {t(`claim.${o.type}`)}
                 {o.type === 'chow' && sorted.filter((x) => x.type === 'chow').length > 1
                   ? ` ${i + 1}`
                   : ''}
               </button>
             ))}
             <button type="button" className="btn-ghost text-sm opacity-80" onClick={onPass}>
-              Pass
+              {t('claim.pass')}
             </button>
           </div>
         </div>

@@ -7,6 +7,7 @@
  * be absent). Reads `assetPath` + tile types from the engine barrel only.
  */
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { assetPath, type Tile as EngineTile, type TileKind } from '../../engine';
 import { tileName, tileFallbackGlyph } from './tileNames';
 
@@ -38,6 +39,7 @@ interface TileProps {
 
 /** Internal: the face image with typographic fallback. */
 function TileFace({ kind, glyphClass }: { kind: TileKind; glyphClass: string }) {
+  const { t } = useTranslation('ui');
   const [broken, setBroken] = useState(false);
   if (broken) {
     const g = tileFallbackGlyph(kind);
@@ -69,7 +71,7 @@ function TileFace({ kind, glyphClass }: { kind: TileKind; glyphClass: string }) 
   return (
     <img
       src={assetPath(kind)}
-      alt={tileName(kind)}
+      alt={tileName(kind, t)}
       draggable={false}
       onError={() => setBroken(true)}
       className="h-full w-full select-none object-contain"
@@ -88,6 +90,7 @@ export function Tile({
   highlight = false,
   className = '',
 }: TileProps) {
+  const { t } = useTranslation('ui');
   const s = SIZE[size];
   const interactive = !!onClick && !disabled;
 
@@ -104,7 +107,7 @@ export function Tile({
   return (
     <Comp
       {...(interactive ? { onClick, type: 'button' as const } : {})}
-      aria-label={faceDown ? 'Face-down tile' : tileName(kind)}
+      aria-label={faceDown ? t('tile.faceDown') : tileName(kind, t)}
       disabled={interactive ? disabled : undefined}
       className={[
         s.w,

@@ -2,11 +2,17 @@
  * End-of-hand result + scoring breakdown, driven entirely by the engine's
  * HandResult / ScoreBreakdown. Shows winner, win type, the patterns that fired
  * (with faan/points), flowers, the minimum-met check, and the payment summary.
+ *
+ * Pattern names: the engine ships authoritative `name_en` and `name_zh` per
+ * pattern. We render `name_zh` for zh, `name_en` for en, and for id we show an
+ * Indonesian gloss (scoring namespace, keyed by engine pattern id) alongside the
+ * Chinese term, falling back to `name_en` when no gloss exists.
  */
-import type { GameState } from '../../engine';
+import { Trans, useTranslation } from 'react-i18next';
+import type { GameState, ScoredPattern } from '../../engine';
 import { Tile } from '../tiles/Tile';
 
-const SEAT_NAME = ['You', 'Right', 'Across', 'Left'];
+const SEAT_KEYS = ['you', 'right', 'across', 'left'] as const;
 
 export function ScorePanel({
   game,
@@ -15,35 +21,52 @@ export function ScorePanel({
   game: GameState;
   onNewHand: () => void;
 }) {
+  const { t, i18n } = useTranslation('ui');
+  const lang = (i18n.resolvedLanguage ?? i18n.language ?? 'en').split('-')[0] ?? 'en';
   const r = game.result;
   if (!r) return null;
 
+  const seatName = (id: number) => t(`seat.${SEAT_KEYS[id] ?? 'you'}`);
   const draw = r.winnerId === null;
-  const winnerName = draw ? null : SEAT_NAME[r.winnerId!];
+  const winnerName = draw ? null : seatName(r.winnerId!);
   const score = r.score;
-  const unit = score?.unit === 'faan' ? 'faan' : 'pts';
+  const unit = score?.unit === 'faan' ? t('score.unit.faan') : t('score.unit.points');
+  const variantName = game.variant === 'hk' ? t('variant.hk') : t('variant.mcr');
+
+  /** Localized display for one engine scoring pattern. */
+  const patternLabel = (p: ScoredPattern) => {
+    if (lang === 'zh') return p.name_zh ?? p.name_en;
+    if (lang === 'id') {
+      const gloss = i18n.t(`scoring:patterns.${p.id}`, { defaultValue: '' });
+      const base = gloss || p.name_en;
+      return p.name_zh ? `${base} ${p.name_zh}` : base;
+    }
+    return p.name_en;
+  };
 
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4 backdrop-blur-sm">
       <div className="panel w-full max-w-lg animate-pop-in p-6 sm:p-8">
         <div className="text-center">
-          <p className="label-eyebrow">{game.variant === 'hk' ? 'Hong Kong' : 'Chinese Official'} · Hand over</p>
+          <p className="label-eyebrow">{t('score.handOverEyebrow', { variant: variantName })}</p>
           <h2 className="mt-2 font-display text-3xl text-bone-50">
             {draw
-              ? 'Exhaustive draw'
-              : `${winnerName} ${r.winnerId === 0 ? 'win' : 'wins'}`}
+              ? t('score.exhaustiveDraw')
+              : r.winnerId === 0
+                ? t('score.win', { seat: winnerName })
+                : t('score.wins', { seat: winnerName })}
           </h2>
           {!draw && (
             <p className="mt-1 text-sm text-bone-300/70">
-              {r.selfDraw ? 'Self-draw (自摸)' : `Won off ${SEAT_NAME[r.discarderId ?? 0]}'s discard`}
+              {r.selfDraw
+                ? t('score.selfDrawSub')
+                : t('score.wonOffDiscard', { seat: seatName(r.discarderId ?? 0) })}
             </p>
           )}
         </div>
 
         {draw && (
-          <p className="mt-6 text-center text-bone-300/80">
-            The wall ran out before anyone completed a legal hand. No points change hands.
-          </p>
+          <p className="mt-6 text-center text-bone-300/80">{t('score.drawBody')}</p>
         )}
 
         {!draw && score && (
@@ -52,13 +75,13 @@ export function ScorePanel({
             <div className="mb-5 flex flex-wrap items-end justify-center gap-1.5 rounded-xl bg-black/20 p-3">
               {game.players[r.winnerId!]!.melds.map((m, i) => (
                 <div key={`m${i}`} className="flex gap-[2px] rounded bg-black/20 p-1">
-                  {m.tiles.map((t) => (
-                    <Tile key={t.id} kind={t.kind} size="xs" faceDown={m.concealed && m.type === 'kong'} />
+                  {m.tiles.map((tile) => (
+                    <Tile key={tile.id} kind={tile.kind} size="xs" faceDown={m.concealed && m.type === 'kong'} />
                   ))}
                 </div>
               ))}
-              {game.players[r.winnerId!]!.hand.map((t) => (
-                <Tile key={t.id} kind={t.kind} size="xs" />
+              {game.players[r.winnerId!]!.hand.map((tile) => (
+                <Tile key={tile.id} kind={tile.kind} size="xs" />
               ))}
             </div>
 
@@ -70,9 +93,12 @@ export function ScorePanel({
                   .map((p) => (
                     <li key={p.id} className="flex items-center justify-between px-4 py-2 text-sm">
                       <span className="text-bone-100">
-                        {p.name_en}
-                        {p.name_zh && <span className="ml-2 text-bone-300/50">{p.name_zh}</span>}
-                        {p.count > 1 && <span className="ml-1 text-bone-300/50">×{p.count}</span>}
+                        {patternLabel(p)}
+                        {p.count > 1 && (
+                          <span className="ml-1 text-bone-300/50">
+                            {t('score.patternCount', { count: p.count })}
+                          </span>
+                        )}
                       </span>
                       <span className="font-mono text-brass-400">
                         {p.subtotal} {unit}
@@ -82,58 +108,91 @@ export function ScorePanel({
               </ul>
             ) : (
               <p className="rounded-xl bg-black/15 px-4 py-3 text-center text-sm text-bone-300/70">
-                No named patterns scored (a bare/chicken hand).
+                {t('score.noPatterns')}
               </p>
             )}
 
             {/* Totals. */}
             <dl className="mt-4 space-y-1.5 text-sm">
-              <Row label={`Hand total`} value={`${score.handTotal} ${unit}`} />
+              <Row label={t('score.handTotal')} value={`${score.handTotal} ${unit}`} />
               {score.flowerTotal > 0 && (
-                <Row label="Flowers / bonus" value={`+${score.flowerTotal} ${unit}`} />
+                <Row label={t('score.flowersBonus')} value={`+${score.flowerTotal} ${unit}`} />
               )}
+              <Row label={t('score.grandTotal')} value={`${score.grandTotal} ${unit}`} strong />
               <Row
-                label="Grand total"
-                value={`${score.grandTotal} ${unit}`}
-                strong
-              />
-              <Row
-                label={`Minimum to win (${score.minimumRequired} ${unit})`}
-                value={score.meetsMinimum ? 'Met' : 'NOT met'}
+                label={t('score.minimumToWin', { value: score.minimumRequired, unit })}
+                value={score.meetsMinimum ? t('score.met') : t('score.notMet')}
                 tone={score.meetsMinimum ? 'good' : 'bad'}
               />
             </dl>
 
             {/* Payment. */}
             <div className="mt-4 rounded-xl border border-brass-600/30 bg-brass-500/5 p-4">
-              <p className="label-eyebrow mb-2">Payment</p>
+              <p className="label-eyebrow mb-2">{t('score.payment')}</p>
               <div className="space-y-1 text-sm text-bone-100">
                 {score.payment.model === 'doubling' ? (
                   r.selfDraw ? (
-                    <p>Each of the 3 losers pays <b className="font-mono text-brass-400">{score.payment.fromEachOther}</b>.</p>
+                    <p>
+                      <Trans
+                        i18nKey="score.losersPayEach"
+                        ns="ui"
+                        values={{ amount: score.payment.fromEachOther }}
+                        components={[<b className="font-mono text-brass-400" />]}
+                      />
+                    </p>
                   ) : (
-                    <p>The discarder pays <b className="font-mono text-brass-400">{score.payment.fromDiscarder}</b> (discarder-pays-all).</p>
+                    <p>
+                      <Trans
+                        i18nKey="score.discarderPaysAll"
+                        ns="ui"
+                        values={{ amount: score.payment.fromDiscarder }}
+                        components={[<b className="font-mono text-brass-400" />]}
+                      />
+                    </p>
                   )
                 ) : r.selfDraw ? (
-                  <p>Each of the 3 losers pays <b className="font-mono text-brass-400">{score.payment.fromEachOther}</b>.</p>
+                  <p>
+                    <Trans
+                      i18nKey="score.losersPayEach"
+                      ns="ui"
+                      values={{ amount: score.payment.fromEachOther }}
+                      components={[<b className="font-mono text-brass-400" />]}
+                    />
+                  </p>
                 ) : (
                   <p>
-                    Discarder pays <b className="font-mono text-brass-400">{score.payment.fromDiscarder}</b>;
-                    the other two pay <b className="font-mono text-brass-400">{score.payment.fromEachOther}</b> each.
+                    <Trans
+                      i18nKey="score.discarderAndOthers"
+                      ns="ui"
+                      values={{
+                        discarder: score.payment.fromDiscarder,
+                        others: score.payment.fromEachOther,
+                      }}
+                      components={[
+                        <b className="font-mono text-brass-400" />,
+                        <b className="font-mono text-brass-400" />,
+                      ]}
+                    />
                   </p>
                 )}
                 <p className="text-bone-300/70">
-                  Winner collects <b className="font-mono text-brass-400">{score.payment.winnerReceives}</b>
-                  {score.payment.cappedAtLimit && <span className="ml-1 text-brass-400">(limit cap applied)</span>}.
+                  <Trans
+                    i18nKey="score.winnerCollects"
+                    ns="ui"
+                    values={{ amount: score.payment.winnerReceives }}
+                    components={[<b className="font-mono text-brass-400" />]}
+                  />
+                  {score.payment.cappedAtLimit && (
+                    <span className="ml-1 text-brass-400">{t('score.limitCap')}</span>
+                  )}
+                  .
                 </p>
               </div>
             </div>
 
             {!score.meetsMinimum && (
               <p className="mt-3 text-xs leading-relaxed text-cinnabar/90">
-                Note: this hand is below the variant minimum. The engine still shows the
-                breakdown for learning, but at a real table this could not be declared a win.
-                The AI does not steer toward the minimum (see About → AI honesty).
+                {t('score.belowMinimumNote')}
               </p>
             )}
           </div>
@@ -141,7 +200,7 @@ export function ScorePanel({
 
         <div className="mt-7 flex justify-center gap-3">
           <button type="button" className="btn-primary" onClick={onNewHand}>
-            Deal a new hand
+            {t('score.dealNewHand')}
           </button>
         </div>
       </div>

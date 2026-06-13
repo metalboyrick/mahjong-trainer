@@ -1,0 +1,4 @@
+{
+  "_comment": "中文番种名直接取自引擎的 name_zh（权威列表），ScorePanel 在 zh 下直接渲染 name_zh。此处仅在需要时覆盖个别 id。",
+  "patterns": {}
+}

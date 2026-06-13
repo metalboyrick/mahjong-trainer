@@ -1,0 +1,151 @@
+{
+  "header": {
+    "eyebrow": "Learn mahjong",
+    "title": "From your first tile to a winning hand",
+    "intro": "A guided path through the tiles, melds, flow, winning shapes, scoring, and strategy — with real tiles throughout. Pick a variant; the scoring and strategy sections follow your choice."
+  },
+  "nav": {
+    "back": "Back",
+    "done": "Done"
+  },
+  "sections": {
+    "tiles": "The tiles",
+    "melds": "Melds: chow, pung, kong",
+    "flow": "How a hand flows",
+    "winning": "Winning shapes",
+    "scoring": "Scoring",
+    "strategy": "Strategy"
+  },
+  "tiles": {
+    "lead": "Both variants use the same 144-tile set. There are three numbered suits, two kinds of honor tile, and eight bonus tiles. Learn to read the three suits first — everything else follows.",
+    "dotsLabel": "Dots 筒",
+    "dotsCaption": "Circles, 1–9. Four of each.",
+    "bambooLabel": "Bamboo 索",
+    "bambooCaption": "Sticks, 1–9. (1 bamboo is the bird.)",
+    "charsLabel": "Characters 萬",
+    "charsCaption": "The 萬 (wàn) numerals, 1–9.",
+    "windsLabel": "Winds 風",
+    "windsCaption": "East 東, South 南, West 西, North 北. These never form sequences.",
+    "dragonsLabel": "Dragons 箭",
+    "dragonsCaption": "Red 中, Green 發, White 白. Honor tiles, like winds.",
+    "bonusLabel": "Flowers & seasons (bonus)",
+    "bonusCaption": "Plum / Orchid / Chrysanthemum / Bamboo and Spring / Summer / Autumn / Winter — one of each. They are <0>not part of your hand</0>: when drawn, you set them aside face-up and draw a replacement. How they score differs by variant (see Scoring).",
+    "note": "<0>Terminals</0> are the 1s and 9s of a suit; <1>simples</1> are 2–8. <2>Honors</2> are winds + dragons. The terminal/honor distinction drives a lot of scoring, so it is worth learning early."
+  },
+  "melds": {
+    "lead": "A winning hand is built from four <0>melds</0> plus one <1>pair</1>. A meld is one of three shapes. How you are allowed to claim each one from another player’s discard differs — this is a rule beginners get wrong constantly.",
+    "chowLabel": "Chow 順子 — a run",
+    "chowCaption": "Three consecutive tiles of the <0>same suit</0>. Claimable from a discard <1>only by the player to the discarder’s left</1>.",
+    "pungLabel": "Pung 刻子 — a triplet",
+    "pungCaption": "Three identical tiles. Claimable from <0>any</0> player’s discard.",
+    "kongLabel": "Kong 槓 — a quad",
+    "kongCaption": "Four identical tiles. Counts as one meld, and you draw a replacement tile when you declare it.",
+    "pairLabel": "Pair 對子 — the eyes",
+    "pairCaption": "Two identical tiles. Every standard hand has exactly one pair.",
+    "note": "<0>Kong types matter for scoring.</0> A <1>concealed kong</1> (you drew all four yourself) is worth more than an <2>exposed kong</2> (made by claiming a discard or upgrading a pung). Declaring a kong also exposes information and can be “robbed” — call them with care."
+  },
+  "flow": {
+    "lead": "Four players sit at the winds — East, South, West, North. East is the <0>dealer</0>. Play proceeds to the right. On your turn you take one tile and then discard one, unless the tile you took completes your hand.",
+    "step1Title": "Draw or claim",
+    "step1Body": "Either draw the next wall tile, or claim the previous player’s discard to complete a meld.",
+    "step2Title": "Flower replacement 补花",
+    "step2Body": "If you ever hold a flower or season, set it aside face-up and draw a replacement from the back of the wall. The trainer does this for you automatically.",
+    "step3Title": "Discard",
+    "step3Body": "Choose a tile to throw out. Now the other three players each get a chance to claim it.",
+    "step4Title": "Claims",
+    "step4Body": "A win beats a pung/kong, which beats a chow. Chow can only be claimed by the player to the discarder’s left. If nobody claims, play passes on.",
+    "step5Title": "Win 和牌",
+    "step5Body": "Complete four melds + a pair (or a special hand) AND meet the variant minimum. You can win on your own draw (self-draw) or on a discard.",
+    "note": "<0>No riichi, no furiten.</0> Neither Hong Kong nor Chinese Official mahjong has the Japanese rules — there is no declaration to lock your hand, and nothing stops you winning on a tile you previously discarded. The only “you can’t win” rule is the variant minimum."
+  },
+  "winning": {
+    "lead": "The standard winning hand is <0>four melds + one pair</0> = 14 tiles. There are also two classic special shapes you should recognise.",
+    "standardLabel": "Standard: 4 melds + pair",
+    "standardCaption": "Two chows, two pungs, and a Green-dragon pair. Any mix of chows/pungs/kongs works.",
+    "sevenPairsLabel": "Seven Pairs 七對",
+    "sevenPairsCaption": "Seven distinct pairs, fully concealed.",
+    "thirteenLabel": "Thirteen Orphans 十三幺",
+    "thirteenCaption": "One of every terminal and honor, plus a duplicate of any one of them."
+  },
+  "scoring": {
+    "patternHeader": "Pattern",
+    "nameHeader": "Name",
+    "hk": {
+      "lead": "Hong Kong scores in <0>faan</0> (番). You must reach the table minimum — this trainer uses the common <1>3-faan</1> minimum — or you cannot declare a win. Faan are then converted to payment units via a doubling table, capped at the limit (10 faan here).",
+      "note": "HK mahjong has no single canonical ruleset. The values below are the documented social default from the project rules doc; the minimum (1 / 3 / 5), the cap (8 / 10 / 13), and the faan→units curve all vary by table and are meant to be configurable.",
+      "flowerNote": "<0>Flowers score directly</0> in HK: a flower/season of your own wind is +1 faan, having no flowers at all is +1 faan.",
+      "paymentNote": "<0>Payment:</0> on a discard win the discarder pays the whole amount (discarder-pays-all); on a self-draw all three losers pay. If the dealer is involved, that share doubles.",
+      "rows": {
+        "all_chows": "All Chows (common)",
+        "concealed": "Fully Concealed",
+        "self_draw": "Self Draw",
+        "dragon_pung": "Dragon Pung (each)",
+        "wind_pung": "Seat / Round Wind Pung",
+        "half_flush": "Half Flush",
+        "all_triplets": "All Triplets",
+        "small_three_dragons": "Small Three Dragons",
+        "full_flush": "Full Flush",
+        "seven_pairs": "Seven Pairs",
+        "great_three_dragons": "Great Three Dragons",
+        "thirteen_orphans": "Thirteen Orphans"
+      },
+      "limit": "limit"
+    },
+    "mcr": {
+      "lead": "Chinese Official (MCR / 国标) scores in <0>points</0> from a fixed 81-pattern table. The minimum to win is <1>8 points</1>, and — importantly — <2>flowers do not count toward that 8</2>. You must reach 8 from real patterns first.",
+      "note": "MCR is a single, stable competition standard (promulgated 1998, adopted by the World Mahjong Organization). The point values are authoritative — unlike HK, there is no house variation to configure.",
+      "paymentNote": "<0>Payment (closed-form):</0> let P be the hand’s points. On a discard, the discarder pays P+8 and the other two pay 8 each. On a self-draw, all three pay P+8. There is no dealer bonus in MCR.",
+      "scopeNote": "Honest scope note: this trainer’s engine implements the common MCR patterns but not the full 81-fan roster or the complete exclusion (“non-repeat”) lattice, so totals for complex overlapping hands are an approximation. Simple hands score correctly. See About.",
+      "rows": {
+        "big_four_winds": "Big Four Winds",
+        "big_three_dragons": "Big Three Dragons",
+        "thirteen_orphans": "Thirteen Orphans",
+        "four_concealed_pungs": "Four Concealed Pungs",
+        "full_flush": "Full Flush",
+        "seven_pairs": "Seven Pairs",
+        "pure_straight": "Pure Straight",
+        "all_pungs": "All Pungs",
+        "half_flush": "Half Flush",
+        "all_chows": "All Chows",
+        "dragon_pung": "Dragon Pung",
+        "chicken_hand": "Chicken Hand (floor)",
+        "flower": "Flower (each)"
+      },
+      "chickenNote": "only when nothing else scores",
+      "flowerRowNote": "does NOT count toward the 8-pt minimum"
+    }
+  },
+  "strategy": {
+    "lead": "Strategy advice below is drawn from the project rules doc and is specific to <0>{{variant}}</0>. The single biggest beginner mistake in both variants is building a complete-looking hand that does not meet the minimum and cannot legally be declared.",
+    "hk": {
+      "item1Title": "The minimum gate dictates everything",
+      "item1Body": "At a 3-faan minimum, a bare 平糊 + 自摸 won’t clear the gate. Always build toward at least one 3-faan engine: a <0>half flush (混一色, 3)</0>, <1>all triplets (對對糊, 3)</1>, or a full flush.",
+      "item2Title": "Cheap-and-fast often beats the big hand",
+      "item2Body": "With discarder-pays-all and dealer-double, a fast legal 3-faan win denies opponents and rotates the deal. Chase 清一色 (7) only when you draw into it early.",
+      "item3Title": "Honors are currency",
+      "item3Body": "Dragon pungs and your seat/round wind pungs are +1 each and stack. A 小三元 clears the minimum by itself.",
+      "item4Title": "Defense = discard reading",
+      "item4Body": "No furiten means reading discards is the whole defensive game. If a player stops discarding one suit, suspect a flush and stop feeding it. Honor-pung claims can signal a 大三元 / 大四喜 limit hand.",
+      "item5Title": "Respect the dealer",
+      "item5Body": "Because the dealer pays and collects double, both defending against a dealer win and pressing your own dealer turn are worth more than usual."
+    },
+    "mcr": {
+      "item1Title": "8 points is a real wall",
+      "item1Body": "Many “looks done” hands score 0–4 and are illegal. Memorise 4–5 reliable “to-8” templates: <0>碰碰和 (6)</0>, <1>混一色 (6)</1>, <2>清龙 (16)</2>, 三色三同顺 (8), 全求人 (6).",
+      "item2Title": "Chicken Hand is your floor, not your plan",
+      "item2Body": "<0>无番和 (8)</0> exists so you don’t get stranded with a 0-fan legal hand — but a hand that can only make Chicken Hand is weak. Aim higher.",
+      "item3Title": "MCR rewards structure",
+      "item3Body": "Shifted chows/pungs (一色三步高 16, 三色三同顺 8) and straights (清龙 16) are high value for achievable shapes. Steer your draws toward these early.",
+      "item4Title": "Concealment pays explicitly",
+      "item4Body": "门前清 (2), 不求人 (4), and 四暗刻 (64) reward staying concealed. Weigh the tempo cost of not claiming against the fan you forfeit.",
+      "item5Title": "Defense scales with hand size",
+      "item5Body": "No dealer math and symmetric payoffs, but a discarder into a 64-point hand pays 72. Stop feeding any table that has claimed honor pungs or is visibly one-suited — those are the 64–88 point threats."
+    },
+    "mistakesTitle": "Common beginner mistakes (both)",
+    "mistake1": "Completing a 14-tile hand that doesn’t meet the minimum and can’t be declared.",
+    "mistake2": "Importing riichi/furiten instincts — hesitating to win on a previously-discarded tile.",
+    "mistake3": "Over-claiming chows/pungs and destroying concealment fan (門前清 / 不求人).",
+    "mistake4": "Calling a kong carelessly — it exposes information and can be robbed.",
+    "mistake5": "Ignoring seat / round-wind context, which changes which pungs score."
+  }
+}

@@ -3,6 +3,7 @@
  * that renders real tiles throughout and switches content per variant.
  */
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { Variant } from '../../engine';
 import { LEARN_SECTIONS } from './learnContent';
 
@@ -13,21 +14,20 @@ export function Learn({
   variant: Variant;
   onChangeVariant: (v: Variant) => void;
 }) {
+  const { t } = useTranslation(['tutorial', 'ui']);
   const [activeId, setActiveId] = useState(LEARN_SECTIONS[0]!.id);
   const active = LEARN_SECTIONS.find((s) => s.id === activeId) ?? LEARN_SECTIONS[0]!;
   const activeIndex = LEARN_SECTIONS.findIndex((s) => s.id === active.id);
+  const sectionTitle = (id: string) => t(`sections.${id}`);
 
   return (
     <div className="mx-auto w-full max-w-[1200px] px-4 py-8 sm:px-6">
       <header className="mb-8">
-        <p className="label-eyebrow">Learn mahjong</p>
+        <p className="label-eyebrow">{t('header.eyebrow')}</p>
         <h1 className="mt-2 font-display text-4xl text-bone-50 sm:text-5xl">
-          From your first tile to a winning hand
+          {t('header.title')}
         </h1>
-        <p className="mt-3 max-w-[60ch] text-bone-200/80">
-          A guided path through the tiles, melds, flow, winning shapes, scoring, and strategy — with
-          real tiles throughout. Pick a variant; the scoring and strategy sections follow your choice.
-        </p>
+        <p className="mt-3 max-w-[60ch] text-bone-200/80">{t('header.intro')}</p>
         <div className="mt-5">
           <VariantToggle variant={variant} onChange={onChangeVariant} />
         </div>
@@ -52,7 +52,7 @@ export function Learn({
                   <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-black/30 font-mono text-xs">
                     {i + 1}
                   </span>
-                  <span className="whitespace-nowrap lg:whitespace-normal">{s.title}</span>
+                  <span className="whitespace-nowrap lg:whitespace-normal">{sectionTitle(s.id)}</span>
                 </button>
               </li>
             ))}
@@ -62,7 +62,7 @@ export function Learn({
         {/* Content. */}
         <article className="min-w-0">
           <div key={`${active.id}-${variant}`} className="animate-fade-up">
-            <h2 className="mb-5 font-display text-3xl text-bone-50">{active.title}</h2>
+            <h2 className="mb-5 font-display text-3xl text-bone-50">{sectionTitle(active.id)}</h2>
             {active.body(variant)}
           </div>
 
@@ -74,7 +74,7 @@ export function Learn({
               disabled={activeIndex === 0}
               onClick={() => setActiveId(LEARN_SECTIONS[activeIndex - 1]!.id)}
             >
-              ← {activeIndex > 0 ? LEARN_SECTIONS[activeIndex - 1]!.title : 'Back'}
+              ← {activeIndex > 0 ? sectionTitle(LEARN_SECTIONS[activeIndex - 1]!.id) : t('nav.back')}
             </button>
             <button
               type="button"
@@ -83,8 +83,8 @@ export function Learn({
               onClick={() => setActiveId(LEARN_SECTIONS[activeIndex + 1]!.id)}
             >
               {activeIndex < LEARN_SECTIONS.length - 1
-                ? LEARN_SECTIONS[activeIndex + 1]!.title
-                : 'Done'}{' '}
+                ? sectionTitle(LEARN_SECTIONS[activeIndex + 1]!.id)
+                : t('nav.done')}{' '}
               →
             </button>
           </div>
@@ -101,6 +101,7 @@ function VariantToggle({
   variant: Variant;
   onChange: (v: Variant) => void;
 }) {
+  const { t } = useTranslation('ui');
   return (
     <div className="inline-flex rounded-full border border-bone-300/15 bg-black/20 p-1">
       {(['hk', 'mcr'] as const).map((v) => (
@@ -113,7 +114,7 @@ function VariantToggle({
             variant === v ? 'bg-brass-500 text-lacquer-900' : 'text-bone-300/70 hover:text-bone-100',
           ].join(' ')}
         >
-          {v === 'hk' ? 'Hong Kong' : 'Chinese Official'}
+          {v === 'hk' ? t('variant.hk') : t('variant.mcr')}
         </button>
       ))}
     </div>

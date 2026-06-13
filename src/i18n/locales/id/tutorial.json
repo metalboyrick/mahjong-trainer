@@ -1,0 +1,151 @@
+{
+  "header": {
+    "eyebrow": "Belajar mahjong",
+    "title": "Dari ubin pertama hingga tangan yang menang",
+    "intro": "Sebuah jalur terpandu melewati ubin, meld, alur permainan, bentuk tangan menang, penilaian, dan strategi — dengan ubin asli di sepanjang jalan. Pilih varian; bagian penilaian dan strategi mengikuti pilihan Anda."
+  },
+  "nav": {
+    "back": "Kembali",
+    "done": "Selesai"
+  },
+  "sections": {
+    "tiles": "Ubin",
+    "melds": "Meld: chow, pung, kong",
+    "flow": "Bagaimana satu tangan berjalan",
+    "winning": "Bentuk tangan menang",
+    "scoring": "Penilaian",
+    "strategy": "Strategi"
+  },
+  "tiles": {
+    "lead": "Kedua varian memakai set 144 ubin yang sama. Ada tiga jenis ubin bernomor, dua macam ubin kehormatan, dan delapan ubin bonus. Pelajari membaca ketiga jenis ini dulu — sisanya mengikuti.",
+    "dotsLabel": "Lingkaran 筒",
+    "dotsCaption": "Bulatan, 1–9. Masing-masing empat.",
+    "bambooLabel": "Bambu 索",
+    "bambooCaption": "Batang, 1–9. (Bambu 1 adalah burung.)",
+    "charsLabel": "Aksara 萬",
+    "charsCaption": "Angka 萬 (wàn), 1–9.",
+    "windsLabel": "Angin 風",
+    "windsCaption": "Timur 東, Selatan 南, Barat 西, Utara 北. Angin tidak pernah membentuk rangkaian.",
+    "dragonsLabel": "Naga 箭",
+    "dragonsCaption": "Merah 中, Hijau 發, Putih 白. Ubin kehormatan, seperti angin.",
+    "bonusLabel": "Bunga & musim (bonus)",
+    "bonusCaption": "Plum / Anggrek / Krisan / Bambu dan Semi / Panas / Gugur / Dingin — masing-masing satu. Ubin ini <0>bukan bagian dari tangan Anda</0>: saat ditarik, sisihkan menghadap atas dan tarik ubin pengganti. Cara penilaiannya berbeda per varian (lihat Penilaian).",
+    "note": "<0>Ubin ujung</0> adalah angka 1 dan 9 dari satu jenis; <1>ubin tengah</1> adalah 2–8. <2>Ubin kehormatan</2> adalah angin + naga. Pembedaan ujung/kehormatan mendorong banyak penilaian, jadi layak dipelajari sejak awal."
+  },
+  "melds": {
+    "lead": "Tangan menang dibangun dari empat <0>meld</0> ditambah satu <1>pasangan</1>. Sebuah meld berbentuk salah satu dari tiga pola. Aturan mengklaim tiap pola dari buangan pemain lain berbeda-beda — ini hal yang sering salah dipahami pemula.",
+    "chowLabel": "Chow 順子 — rangkaian",
+    "chowCaption": "Tiga ubin berurutan dari <0>jenis yang sama</0>. Dapat diklaim dari buangan <1>hanya oleh pemain di sebelah kiri pembuang</1>.",
+    "pungLabel": "Pung 刻子 — kembar tiga",
+    "pungCaption": "Tiga ubin identik. Dapat diklaim dari buangan <0>pemain mana pun</0>.",
+    "kongLabel": "Kong 槓 — kembar empat",
+    "kongCaption": "Empat ubin identik. Dihitung sebagai satu meld, dan Anda menarik ubin pengganti saat menyatakannya.",
+    "pairLabel": "Pasangan 對子 — mata",
+    "pairCaption": "Dua ubin identik. Setiap tangan standar memiliki tepat satu pasangan.",
+    "note": "<0>Jenis kong penting untuk penilaian.</0> <1>Kong tertutup</1> (keempatnya Anda tarik sendiri) bernilai lebih tinggi daripada <2>kong terbuka</2> (dibuat dengan mengklaim buangan atau menaikkan pung). Menyatakan kong juga membuka informasi dan bisa “dirampas” — lakukan dengan hati-hati."
+  },
+  "flow": {
+    "lead": "Empat pemain duduk pada posisi angin — Timur, Selatan, Barat, Utara. Timur adalah <0>pemain pertama</0>. Permainan berjalan ke kanan. Pada giliran Anda, ambil satu ubin lalu buang satu, kecuali ubin yang Anda ambil melengkapi tangan Anda.",
+    "step1Title": "Ambil atau klaim",
+    "step1Body": "Ambil ubin tembok berikutnya, atau klaim buangan pemain sebelumnya untuk melengkapi sebuah meld.",
+    "step2Title": "Penggantian bunga 补花",
+    "step2Body": "Jika Anda memegang bunga atau musim, sisihkan menghadap atas dan tarik pengganti dari ujung belakang tembok. Pelatih melakukannya otomatis untuk Anda.",
+    "step3Title": "Buang",
+    "step3Body": "Pilih satu ubin untuk dibuang. Kini ketiga pemain lain masing-masing berpeluang mengklaimnya.",
+    "step4Title": "Klaim",
+    "step4Body": "Menang mengalahkan pung/kong, yang mengalahkan chow. Chow hanya bisa diklaim oleh pemain di sebelah kiri pembuang. Jika tak ada yang mengklaim, permainan berlanjut.",
+    "step5Title": "Menang 和牌",
+    "step5Body": "Lengkapi empat meld + satu pasangan (atau tangan khusus) DAN penuhi minimum varian. Anda bisa menang dari ambilan sendiri (self-draw) atau dari buangan.",
+    "note": "<0>Tanpa riichi, tanpa furiten.</0> Mahjong Hong Kong maupun Standar Tiongkok tidak memakai aturan Jepang — tak ada deklarasi untuk mengunci tangan, dan tak ada yang menghalangi Anda menang atas ubin yang sebelumnya Anda buang. Satu-satunya aturan “tak bisa menang” adalah minimum varian."
+  },
+  "winning": {
+    "lead": "Tangan menang standar adalah <0>empat meld + satu pasangan</0> = 14 ubin. Ada juga dua bentuk khusus klasik yang sebaiknya Anda kenali.",
+    "standardLabel": "Standar: 4 meld + pasangan",
+    "standardCaption": "Dua chow, dua pung, dan sepasang Naga Hijau. Campuran chow/pung/kong apa pun boleh.",
+    "sevenPairsLabel": "Tujuh Pasang 七對",
+    "sevenPairsCaption": "Tujuh pasang berbeda, tertutup penuh.",
+    "thirteenLabel": "Tiga Belas Yatim 十三幺",
+    "thirteenCaption": "Satu dari setiap ubin ujung dan kehormatan, ditambah satu duplikat dari salah satunya."
+  },
+  "scoring": {
+    "patternHeader": "Pola",
+    "nameHeader": "Nama",
+    "hk": {
+      "lead": "Hong Kong dinilai dalam <0>faan</0> (番). Anda harus mencapai minimum meja — pelatih ini memakai minimum <1>3 faan</1> yang umum — atau Anda tak bisa menyatakan menang. Faan lalu dikonversi ke satuan pembayaran melalui tabel penggandaan, dengan batas maksimum (di sini 10 faan).",
+      "note": "Mahjong HK tidak punya satu aturan baku tunggal. Nilai di bawah adalah default sosial yang terdokumentasi dari dokumen aturan proyek; minimum (1 / 3 / 5), batas (8 / 10 / 13), dan kurva faan→satuan semuanya bervariasi antar meja dan memang dimaksudkan dapat dikonfigurasi.",
+      "flowerNote": "<0>Bunga dinilai langsung</0> di HK: bunga/musim dari angin Anda sendiri bernilai +1 faan, dan tidak punya bunga sama sekali bernilai +1 faan.",
+      "paymentNote": "<0>Pembayaran:</0> pada kemenangan dari buangan, pembuang membayar seluruh jumlah (pembuang bayar semua); pada ambil sendiri ketiga pihak yang kalah membayar. Jika pemain pertama terlibat, bagian itu berlipat dua.",
+      "rows": {
+        "all_chows": "Semua Chow (umum)",
+        "concealed": "Tertutup Penuh",
+        "self_draw": "Ambil Sendiri",
+        "dragon_pung": "Pung Naga (per buah)",
+        "wind_pung": "Pung Angin Tempat / Babak",
+        "half_flush": "Satu Jenis Campuran",
+        "all_triplets": "Semua Kembar Tiga",
+        "small_three_dragons": "Tiga Naga Kecil",
+        "full_flush": "Satu Jenis Murni",
+        "seven_pairs": "Tujuh Pasang",
+        "great_three_dragons": "Tiga Naga Besar",
+        "thirteen_orphans": "Tiga Belas Yatim"
+      },
+      "limit": "batas"
+    },
+    "mcr": {
+      "lead": "Standar Tiongkok (MCR / 国标) dinilai dalam <0>poin</0> dari tabel tetap 81 pola. Minimum untuk menang adalah <1>8 poin</1>, dan — yang penting — <2>bunga tidak dihitung ke dalam 8 itu</2>. Anda harus mencapai 8 dari pola asli terlebih dahulu.",
+      "note": "MCR adalah standar kompetisi tunggal yang baku (diundangkan 1998, diadopsi World Mahjong Organization). Nilai poinnya otoritatif — tidak seperti HK, tak ada variasi antar meja untuk dikonfigurasi.",
+      "paymentNote": "<0>Pembayaran (bentuk tertutup):</0> misalkan P adalah poin tangan. Pada buangan, pembuang membayar P+8 dan dua lainnya membayar 8 masing-masing. Pada ambil sendiri, ketiganya membayar P+8. Tidak ada bonus pemain pertama di MCR.",
+      "scopeNote": "Catatan cakupan yang jujur: mesin pelatih ini menerapkan pola-pola MCR umum tetapi belum seluruh daftar 81 fan atau jaring eksklusi (“non-pengulangan”) yang lengkap, sehingga total untuk tangan kompleks yang tumpang tindih adalah perkiraan. Tangan sederhana dinilai dengan benar. Lihat Tentang.",
+      "rows": {
+        "big_four_winds": "Empat Angin Besar",
+        "big_three_dragons": "Tiga Naga Besar",
+        "thirteen_orphans": "Tiga Belas Yatim",
+        "four_concealed_pungs": "Empat Pung Tertutup",
+        "full_flush": "Satu Jenis Murni",
+        "seven_pairs": "Tujuh Pasang",
+        "pure_straight": "Tangga Murni",
+        "all_pungs": "Semua Pung",
+        "half_flush": "Satu Jenis Campuran",
+        "all_chows": "Semua Chow",
+        "dragon_pung": "Pung Naga",
+        "chicken_hand": "Tangan Kosong (dasar)",
+        "flower": "Bunga (per buah)"
+      },
+      "chickenNote": "hanya saat tidak ada pola lain yang bernilai",
+      "flowerRowNote": "TIDAK dihitung ke minimum 8 poin"
+    }
+  },
+  "strategy": {
+    "lead": "Saran strategi di bawah diambil dari dokumen aturan proyek dan khusus untuk <0>{{variant}}</0>. Kesalahan pemula terbesar di kedua varian adalah membangun tangan yang tampak lengkap tetapi tidak memenuhi minimum dan tak bisa dinyatakan secara sah.",
+    "hk": {
+      "item1Title": "Gerbang minimum menentukan segalanya",
+      "item1Body": "Pada minimum 3 faan, 平糊 + 自摸 polos tak akan lolos gerbang. Selalu bangun menuju setidaknya satu mesin 3 faan: <0>satu jenis campuran (混一色, 3)</0>, <1>semua kembar tiga (對對糊, 3)</1>, atau satu jenis murni.",
+      "item2Title": "Murah-dan-cepat sering mengalahkan tangan besar",
+      "item2Body": "Dengan pembuang-bayar-semua dan pemain-pertama-berlipat-dua, kemenangan 3 faan yang sah dan cepat menggagalkan lawan dan memutar giliran pemain pertama. Kejar 清一色 (7) hanya bila Anda menariknya sejak awal.",
+      "item3Title": "Ubin kehormatan adalah mata uang",
+      "item3Body": "Pung naga dan pung angin tempat/babak Anda masing-masing +1 dan bisa menumpuk. Sebuah 小三元 melewati minimum dengan sendirinya.",
+      "item4Title": "Pertahanan = membaca buangan",
+      "item4Body": "Tanpa furiten, membaca buangan adalah seluruh permainan bertahan. Jika seorang pemain berhenti membuang satu jenis, curigai flush dan berhenti memberinya umpan. Klaim pung kehormatan bisa menandakan tangan batas 大三元 / 大四喜.",
+      "item5Title": "Hormati pemain pertama",
+      "item5Body": "Karena pemain pertama membayar dan menerima berlipat dua, baik bertahan terhadap kemenangannya maupun menekan pada giliran Anda sebagai pemain pertama lebih bernilai dari biasanya."
+    },
+    "mcr": {
+      "item1Title": "8 poin adalah tembok nyata",
+      "item1Body": "Banyak tangan yang “tampak jadi” bernilai 0–4 dan tidak sah. Hafalkan 4–5 templat “menuju-8” yang andal: <0>碰碰和 (6)</0>, <1>混一色 (6)</1>, <2>清龙 (16)</2>, 三色三同顺 (8), 全求人 (6).",
+      "item2Title": "Tangan Kosong adalah dasar, bukan rencana",
+      "item2Body": "<0>无番和 (8)</0> ada agar Anda tak terjebak dengan tangan sah bernilai 0 fan — tetapi tangan yang hanya bisa membuat Tangan Kosong itu lemah. Bidik lebih tinggi.",
+      "item3Title": "MCR menghargai struktur",
+      "item3Body": "Chow/pung bergeser (一色三步高 16, 三色三同顺 8) dan tangga (清龙 16) bernilai tinggi untuk bentuk yang dapat dicapai. Arahkan ambilan Anda ke sini sejak awal.",
+      "item4Title": "Ketertutupan berbayar secara eksplisit",
+      "item4Body": "门前清 (2), 不求人 (4), dan 四暗刻 (64) menghargai tetap tertutup. Timbang biaya tempo karena tidak mengklaim terhadap fan yang Anda relakan.",
+      "item5Title": "Pertahanan menskala dengan ukuran tangan",
+      "item5Body": "Tak ada perhitungan pemain pertama dan imbalan simetris, tetapi pembuang ke tangan 64 poin membayar 72. Berhenti memberi umpan ke meja mana pun yang sudah mengklaim pung kehormatan atau tampak satu-jenis — itulah ancaman 64–88 poin."
+    },
+    "mistakesTitle": "Kesalahan pemula umum (keduanya)",
+    "mistake1": "Melengkapi tangan 14 ubin yang tidak memenuhi minimum dan tak bisa dinyatakan.",
+    "mistake2": "Membawa naluri riichi/furiten — ragu menang atas ubin yang sebelumnya dibuang.",
+    "mistake3": "Terlalu banyak mengklaim chow/pung sehingga merusak fan ketertutupan (門前清 / 不求人).",
+    "mistake4": "Menyerukan kong dengan ceroboh — itu membuka informasi dan bisa dirampas.",
+    "mistake5": "Mengabaikan konteks angin tempat / babak, yang mengubah pung mana yang bernilai."
+  }
+}

@@ -2,21 +2,26 @@
  * Center-of-table HUD: round wind, wall count, dead-wall indicator, current
  * phase, and whose turn it is. Reads straight from GameState.
  */
+import { useTranslation } from 'react-i18next';
 import type { GameState } from '../../engine';
 import { windLabel, windZh } from '../tiles/tileNames';
 
-const SEAT_NAME = ['You', 'Right', 'Across', 'Left'];
+const SEAT_KEYS = ['you', 'right', 'across', 'left'] as const;
 
 export function TableHud({ game, aiThinking }: { game: GameState; aiThinking: boolean }) {
+  const { t } = useTranslation('ui');
   const wallLeft = game.wall.length;
   const deadLeft = game.deadWall.length;
   const live = game.phase !== 'handOver' && game.phase !== 'gameOver';
 
+  const seatName = t(`seat.${SEAT_KEYS[game.currentPlayer]}`);
   const turnText = !live
-    ? 'Hand over'
+    ? t('table.hud.handOver')
     : game.phase === 'awaitingClaims'
-      ? 'Claim window'
-      : `${SEAT_NAME[game.currentPlayer]}${game.currentPlayer === 0 ? '' : ' (AI)'}`;
+      ? t('table.hud.claimWindow')
+      : game.currentPlayer === 0
+        ? t('table.hud.current', { seat: seatName })
+        : t('table.hud.currentAi', { seat: seatName });
 
   return (
     <div className="grid place-items-center text-center">
@@ -26,21 +31,23 @@ export function TableHud({ game, aiThinking }: { game: GameState; aiThinking: bo
             {windZh(game.roundWind)}
           </span>
           <div className="text-left leading-tight">
-            <div className="text-[11px] uppercase tracking-wider text-bone-300/50">Round wind</div>
-            <div className="font-display text-lg text-bone-50">{windLabel(game.roundWind)}</div>
+            <div className="text-[11px] uppercase tracking-wider text-bone-300/50">
+              {t('table.hud.roundWind')}
+            </div>
+            <div className="font-display text-lg text-bone-50">{windLabel(game.roundWind, t)}</div>
           </div>
         </div>
 
         <div className="mt-3 flex items-center justify-center gap-6">
-          <Stat label="Wall" value={wallLeft} />
-          <Stat label="Dead wall" value={deadLeft} />
+          <Stat label={t('table.hud.wall')} value={wallLeft} />
+          <Stat label={t('table.hud.deadWall')} value={deadLeft} />
         </div>
 
         <div className="mt-3 flex items-center justify-center gap-2 text-sm">
-          <span className="text-bone-300/60">Turn:</span>
+          <span className="text-bone-300/60">{t('table.hud.turn')}</span>
           <span className="font-medium text-bone-50">{turnText}</span>
           {aiThinking && (
-            <span className="ml-1 flex gap-0.5" aria-label="AI thinking">
+            <span className="ml-1 flex gap-0.5" aria-label={t('table.hud.aiThinking')}>
               <Dot delay="0ms" />
               <Dot delay="150ms" />
               <Dot delay="300ms" />

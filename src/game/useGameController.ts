@@ -16,6 +16,7 @@
  * for the live table.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import i18n from '../i18n';
 import {
   createGame,
   applyAction,
@@ -31,7 +32,6 @@ import {
 export interface ClaimOption {
   readonly type: 'win' | 'pung' | 'kong' | 'chow';
   readonly action: Action; // the exact legal claim action to dispatch
-  readonly label: string;
 }
 
 export interface ControllerState {
@@ -127,8 +127,8 @@ export function useGameController(initialVariant: Variant) {
       const legal = legalActions(g, 0);
       const ok = legal.some((a) => JSON.stringify(a) === JSON.stringify(action));
       if (!ok) return;
-      if (action.type === 'declareWin') pushLog('You declared a win (self-draw).');
-      if (action.type === 'declareKong') pushLog('You declared a kong.');
+      if (action.type === 'declareWin') pushLog(i18n.t('ui:log.youDeclaredWin'));
+      if (action.type === 'declareKong') pushLog(i18n.t('ui:log.youDeclaredKong'));
       commit(applyAction(g, action));
     },
     [commit, pushLog],
@@ -150,7 +150,12 @@ export function useGameController(initialVariant: Variant) {
         const act = chooseAction(g, pid, legal);
         if (act.type === 'claim' || act.type === 'pass') {
           if (act.type === 'claim') {
-            pushLog(`${seatName(pid)} claims ${act.claim.type}.`);
+            pushLog(
+              i18n.t('ui:log.seatClaims', {
+                seat: seatName(pid),
+                claimType: i18n.t(`ui:claim.${act.claim.type}`),
+              }),
+            );
           }
           g = applyAction(g, act);
         }
@@ -158,7 +163,11 @@ export function useGameController(initialVariant: Variant) {
 
       // Human's choice.
       if (humanClaim && humanClaim.type === 'claim') {
-        pushLog(`You claim ${(humanClaim.claim as PendingClaim).type}.`);
+        pushLog(
+          i18n.t('ui:log.youClaim', {
+            claimType: i18n.t(`ui:claim.${(humanClaim.claim as PendingClaim).type}`),
+          }),
+        );
         g = applyAction(g, humanClaim);
       } else {
         // Pass for the human.
@@ -195,7 +204,11 @@ export function useGameController(initialVariant: Variant) {
         if (legal.length === 0) return;
         const act = chooseAction(cur, cur.currentPlayer, legal);
         if (act.type === 'declareWin') {
-          pushLog(`${seatName(cur.currentPlayer)} wins by self-draw.`);
+          pushLog(
+            cur.currentPlayer === 0
+              ? i18n.t('ui:log.youWinSelfDraw')
+              : i18n.t('ui:log.seatWinsSelfDraw', { seat: seatName(cur.currentPlayer) }),
+          );
         }
         commit(applyAction(cur, act));
       }, AI_TURN_DELAY);
@@ -237,7 +250,7 @@ export function useGameController(initialVariant: Variant) {
       // Open a timed window for the human.
       const opts: ClaimOption[] = claimActs.map((a) => {
         const claim = (a as Extract<Action, { type: 'claim' }>).claim;
-        return { type: claim.type, action: a, label: claimLabel(claim) };
+        return { type: claim.type, action: a };
       });
       // Dedup chow labels that map to identical text but different tiles.
       setClaimOptions(opts);
@@ -294,18 +307,7 @@ export function useGameController(initialVariant: Variant) {
 }
 
 function seatName(id: number): string {
-  return ['You', 'Right (AI)', 'Across (AI)', 'Left (AI)'][id] ?? `Seat ${id}`;
-}
-
-function claimLabel(claim: PendingClaim): string {
-  switch (claim.type) {
-    case 'win':
-      return 'Win';
-    case 'pung':
-      return 'Pung';
-    case 'kong':
-      return 'Kong';
-    case 'chow':
-      return 'Chow';
-  }
+  const keys = ['seat.youAi', 'seat.rightAi', 'seat.acrossAi', 'seat.leftAi'];
+  const key = keys[id];
+  return key ? i18n.t(`ui:${key}`) : `#${id}`;
 }

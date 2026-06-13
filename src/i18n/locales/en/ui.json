@@ -1,0 +1,179 @@
+{
+  "appName": "Mahjong Trainer",
+  "homeAria": "Mahjong Trainer home",
+  "nav": {
+    "home": "Home",
+    "play": "Play",
+    "learn": "Learn",
+    "about": "About"
+  },
+  "variant": {
+    "hk": "Hong Kong",
+    "mcr": "Chinese Official",
+    "hkBadge": "Hong Kong 香港",
+    "mcrBadge": "Chinese Official 国标"
+  },
+  "footer": {
+    "credit": "Tiles by Cangjie6 (Wikimedia Commons), CC BY-SA 4.0. A practice trainer — see About for what the engine does and doesn’t do."
+  },
+  "language": {
+    "label": "Language",
+    "aria": "Choose language"
+  },
+  "home": {
+    "eyebrow": "A quiet table to learn at",
+    "title": "Learn mahjong the way it’s actually played.",
+    "intro": "Sit down with three AI opponents and play a real hand of Hong Kong or Chinese Official mahjong — full draw, discard, claim, and scoring — then study the rules and strategy with the real tiles in front of you.",
+    "playCta": "Play a hand",
+    "learnCta": "Learn the rules",
+    "chooseRuleset": "Choose your ruleset",
+    "hkBlurb": "Faan scoring, 3-faan minimum, fast social games. Good for first dopamine.",
+    "mcrBlurb": "The 1998 competition standard. An 8-point minimum and a single, stable point table.",
+    "handCaption": "A complete hand: two chows, two pungs, and the eyes.",
+    "features": {
+      "playTitle": "Play a full hand",
+      "playBody": "Draw, discard, claim pung / kong / chow / win, with flowers replaced for you and the wall counting down.",
+      "scoringTitle": "Honest scoring",
+      "scoringBody": "At hand end, every pattern that fired is itemised with its faan or points and who pays whom.",
+      "rulesetsTitle": "Both rulesets",
+      "rulesetsBody": "Switch between Hong Kong and Chinese Official; the tutorial scoring and strategy follow your choice."
+    }
+  },
+  "seat": {
+    "you": "You",
+    "right": "Right",
+    "across": "Across",
+    "left": "Left",
+    "youAi": "You",
+    "rightAi": "Right (AI)",
+    "acrossAi": "Across (AI)",
+    "leftAi": "Left (AI)"
+  },
+  "wind": {
+    "east": "East Wind",
+    "south": "South Wind",
+    "west": "West Wind",
+    "north": "North Wind"
+  },
+  "dragon": {
+    "red": "Red Dragon",
+    "green": "Green Dragon",
+    "white": "White Dragon"
+  },
+  "suit": {
+    "dots": "Dots",
+    "bamboo": "Bamboo",
+    "characters": "Characters"
+  },
+  "tile": {
+    "suit": "{{rank}} of {{suit}}",
+    "flower": "{{name}} (flower)",
+    "season": "{{name}} (season)",
+    "faceDown": "Face-down tile"
+  },
+  "flower": {
+    "plum": "Plum",
+    "orchid": "Orchid",
+    "chrysanthemum": "Chrysanthemum",
+    "bamboo": "Bamboo"
+  },
+  "season": {
+    "spring": "Spring",
+    "summer": "Summer",
+    "autumn": "Autumn",
+    "winter": "Winter"
+  },
+  "table": {
+    "seatLine": "Seat: {{wind}} {{windZh}} · You are the dealer (East)",
+    "newHand": "New hand",
+    "yourHand": "Your hand",
+    "dealer": "Dealer",
+    "turn": "Turn",
+    "flowers": "Flowers",
+    "river": {
+      "noDiscards": "no discards yet",
+      "count": "{{name}} · {{count}}"
+    },
+    "hud": {
+      "roundWind": "Round wind",
+      "wall": "Wall",
+      "deadWall": "Dead wall",
+      "turn": "Turn:",
+      "handOver": "Hand over",
+      "claimWindow": "Claim window",
+      "aiThinking": "AI thinking",
+      "current": "{{seat}}",
+      "currentAi": "{{seat}} (AI)"
+    },
+    "discardPile": "Discard pile"
+  },
+  "hand": {
+    "declareWinSelfDraw": "Declare Win (self-draw)",
+    "declareConcealedKong": "Declare concealed kong",
+    "declareAddedKong": "Declare added kong",
+    "yourHandAria": "Your hand",
+    "clickAgainToDiscard": "Click {{tile}} again to discard, or pick another tile.",
+    "yourTurnPick": "Your turn — pick a tile to discard."
+  },
+  "claim": {
+    "claim": "Claim",
+    "pass": "Pass",
+    "win": "Win",
+    "pung": "Pung",
+    "kong": "Kong",
+    "chow": "Chow"
+  },
+  "log": {
+    "youDeclaredWin": "You declared a win (self-draw).",
+    "youDeclaredKong": "You declared a kong.",
+    "youWinSelfDraw": "You win by self-draw.",
+    "seatWinsSelfDraw": "{{seat}} wins by self-draw.",
+    "seatClaims": "{{seat}} claims {{claimType}}.",
+    "youClaim": "You claim {{claimType}}.",
+    "title": "Table log"
+  },
+  "score": {
+    "handOverEyebrow": "{{variant}} · Hand over",
+    "exhaustiveDraw": "Exhaustive draw",
+    "win": "{{seat}} win",
+    "wins": "{{seat}} wins",
+    "selfDrawSub": "Self-draw (自摸)",
+    "wonOffDiscard": "Won off {{seat}}’s discard",
+    "drawBody": "The wall ran out before anyone completed a legal hand. No points change hands.",
+    "noPatterns": "No named patterns scored (a bare/chicken hand).",
+    "handTotal": "Hand total",
+    "flowersBonus": "Flowers / bonus",
+    "grandTotal": "Grand total",
+    "minimumToWin": "Minimum to win ({{value}} {{unit}})",
+    "met": "Met",
+    "notMet": "NOT met",
+    "payment": "Payment",
+    "losersPayEach": "Each of the 3 losers pays <0>{{amount}}</0>.",
+    "discarderPaysAll": "The discarder pays <0>{{amount}}</0> (discarder-pays-all).",
+    "discarderAndOthers": "Discarder pays <0>{{discarder}}</0>; the other two pay <1>{{others}}</1> each.",
+    "winnerCollects": "Winner collects <0>{{amount}}</0>",
+    "limitCap": "(limit cap applied)",
+    "belowMinimumNote": "Note: this hand is below the variant minimum. The engine still shows the breakdown for learning, but at a real table this could not be declared a win. The AI does not steer toward the minimum (see About → AI honesty).",
+    "dealNewHand": "Deal a new hand",
+    "unit": {
+      "faan": "faan",
+      "points": "pts"
+    },
+    "patternCount": "×{{count}}"
+  },
+  "about": {
+    "eyebrow": "About this trainer",
+    "title": "What this is, and what it isn’t",
+    "intro": "Mahjong Trainer is a single-hand practice table for two real rulesets — Hong Kong / Cantonese mahjong and Chinese Official (MCR / 国标). It is built for learning: you play a full hand against three AI opponents and get an itemised scoring breakdown at the end.",
+    "limitsTitle": "Honest limitations",
+    "limit1": "<0>One hand, not a match.</0> Each game is a single hand. There is no dealer rotation, wind advance, or cumulative score across hands yet.",
+    "limit2": "<0>The AI is a sparring partner, not an expert.</0> It plays legally and sensibly — keeps its shanten low, claims when it helps, avoids feeding a just-melded tile — but it does not read your discards to infer your wait, plan toward a specific scoring pattern, or steer toward the variant minimum. In MCR it can reach a shape below the 8-point minimum and be unable to win.",
+    "limit3": "<0>MCR scoring is partial.</0> The engine recognises the common patterns but not the full 81-fan roster, and it applies only part of the official non-repeat exclusion rules. For simple hands the total is correct; for complex overlapping hands it is an approximation. Hong Kong values follow the rules doc’s documented social default and are house-variable by nature.",
+    "artTitle": "Tile artwork credit",
+    "artBody1": "The tile faces are the “MJ*.svg” oblique mahjong tile set from Wikimedia Commons, created by the Commons user <0>Cangjie6</0>.",
+    "artBody2": "Licensed under <0>Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</0>. The images are used as-is. CC BY-SA 4.0 is an attribution + share-alike copyleft license — not public domain.",
+    "artSource": "Source category: <0>SVG Oblique illustrations of Mahjong tiles</0>",
+    "rulesTitle": "Rules sources",
+    "rulesBody": "Rules, scoring values, and strategy are taken from the project’s authoritative rules-and-strategy document, which web-verifies each value against the EMA Green Book (MCR), the World Mahjong Organization fan list, and the Hong Kong scoring references. Disputed or house-variable values are flagged as such in the learn pages rather than asserted as fact."
+  }
+}
