@@ -25,6 +25,7 @@
  */
 import { type Tile } from '../tiles';
 import type { GameState, Action, Player } from '../types';
+import { ActionType } from '../types';
 import { estimateShanten, connectionScore } from './shanten';
 
 /** Pick an action for `playerId` from `legal`. Falls back to first legal. */
@@ -39,24 +40,24 @@ export function chooseAction(
   const me = state.players[playerId]!;
 
   // 1. Always win if we can.
-  const win = legal.find((a) => a.type === 'declareWin' || (a.type === 'claim' && a.claim.type === 'win'));
+  const win = legal.find((a) => a.type === ActionType.DeclareWin || (a.type === ActionType.Claim && a.claim.type === 'win'));
   if (win) return win;
 
   // 2. Draw when it's the only kind of progress.
-  const draw = legal.find((a) => a.type === 'draw');
+  const draw = legal.find((a) => a.type === ActionType.Draw);
   if (draw) return draw;
 
   // 3. Discard phase: choose kong (if helpful) or the worst tile to discard.
-  const discards = legal.filter((a): a is Extract<Action, { type: 'discard' }> => a.type === 'discard');
+  const discards = legal.filter((a): a is Extract<Action, { type: ActionType.Discard }> => a.type === ActionType.Discard);
   if (discards.length > 0) {
-    const kong = legal.find((a) => a.type === 'declareKong');
+    const kong = legal.find((a) => a.type === ActionType.DeclareKong);
     if (kong && kongIsSafe(state, me)) return kong;
     return chooseDiscard(state, me, discards);
   }
 
   // 4. Claim window (no discard option here): decide claim vs pass.
-  const claims = legal.filter((a): a is Extract<Action, { type: 'claim' }> => a.type === 'claim');
-  const pass = legal.find((a) => a.type === 'pass');
+  const claims = legal.filter((a): a is Extract<Action, { type: ActionType.Claim }> => a.type === ActionType.Claim);
+  const pass = legal.find((a) => a.type === ActionType.Pass);
   if (claims.length > 0) {
     const beneficial = chooseBeneficialClaim(state, me, claims);
     if (beneficial) return beneficial;
@@ -64,7 +65,7 @@ export function chooseAction(
   if (pass) return pass;
 
   // 5. Anything resolvable.
-  const resolve = legal.find((a) => a.type === 'resolveClaims');
+  const resolve = legal.find((a) => a.type === ActionType.ResolveClaims);
   if (resolve) return resolve;
 
   return legal[0]!;
@@ -81,7 +82,7 @@ function kongIsSafe(_state: GameState, me: Player): boolean {
 function chooseDiscard(
   state: GameState,
   me: Player,
-  discards: readonly Extract<Action, { type: 'discard' }>[],
+  discards: readonly Extract<Action, { type: ActionType.Discard }>[],
 ): Action {
   const dangerKinds = recentlyClaimedKinds(state);
 
@@ -121,7 +122,7 @@ function chooseDiscard(
 function chooseBeneficialClaim(
   state: GameState,
   me: Player,
-  claims: readonly Extract<Action, { type: 'claim' }>[],
+  claims: readonly Extract<Action, { type: ActionType.Claim }>[],
 ): Action | null {
   if (!state.lastDiscard) return null;
   const discard = state.lastDiscard.tile;
@@ -129,7 +130,7 @@ function chooseBeneficialClaim(
   const currentShanten = estimateShanten(me.hand, me.melds.length);
 
   // Prefer pung/kong over chow when both reduce shanten (toward all-pungs / honors).
-  const order = (c: Extract<Action, { type: 'claim' }>) =>
+  const order = (c: Extract<Action, { type: ActionType.Claim }>) =>
     c.claim.type === 'kong' ? 0 : c.claim.type === 'pung' ? 1 : 2;
   const sorted = [...claims].sort((a, b) => order(a) - order(b));
 

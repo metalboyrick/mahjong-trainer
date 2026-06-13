@@ -27,6 +27,7 @@ import type {
   Player,
   PendingClaim,
 } from './types';
+import { ActionType } from './types';
 import { isWinningHand } from './win';
 
 /** Number of seats. */
@@ -61,7 +62,7 @@ export function legalActions(state: GameState, playerId: number): Action[] {
   switch (state.phase) {
     case 'toDraw': {
       if (state.currentPlayer !== playerId) break;
-      actions.push({ type: 'draw', playerId });
+      actions.push({ type: ActionType.Draw, playerId });
       // A concealed/added kong can be declared at the start of one's turn too,
       // but we model kong declaration during the toDiscard phase for simplicity.
       break;
@@ -74,19 +75,19 @@ export function legalActions(state: GameState, playerId: number): Action[] {
       for (const t of me.hand) {
         if (seenKinds.has(t.kindId)) continue; // one discard option per kind is enough for UI; engine accepts any id
         seenKinds.add(t.kindId);
-        actions.push({ type: 'discard', playerId, tileId: t.id });
+        actions.push({ type: ActionType.Discard, playerId, tileId: t.id });
       }
       // Actually allow every concrete tile id (frontend may want specific id).
       for (const t of me.hand) {
-        if (!actions.some((a) => a.type === 'discard' && a.tileId === t.id)) {
-          actions.push({ type: 'discard', playerId, tileId: t.id });
+        if (!actions.some((a) => a.type === ActionType.Discard && a.tileId === t.id)) {
+          actions.push({ type: ActionType.Discard, playerId, tileId: t.id });
         }
       }
       // Concealed kong: 4 of a kind in hand.
       for (const kindId of distinctKindIds(me.hand)) {
         if (countOf(me.hand, kindId) === 4) {
           const ids = me.hand.filter((t) => t.kindId === kindId).map((t) => t.id);
-          actions.push({ type: 'declareKong', playerId, tileIds: ids, kind: 'concealed' });
+          actions.push({ type: ActionType.DeclareKong, playerId, tileIds: ids, kind: 'concealed' });
         }
       }
       // Added kong: a tile in hand matching an existing exposed pung.
@@ -96,7 +97,7 @@ export function legalActions(state: GameState, playerId: number): Action[] {
           const inHand = me.hand.find((t) => t.kindId === kindId);
           if (inHand) {
             actions.push({
-              type: 'declareKong',
+              type: ActionType.DeclareKong,
               playerId,
               tileIds: [inHand.id],
               kind: 'added',
@@ -106,7 +107,7 @@ export function legalActions(state: GameState, playerId: number): Action[] {
       }
       // Self-draw win.
       if (canWinSelfDraw(me)) {
-        actions.push({ type: 'declareWin', playerId });
+        actions.push({ type: ActionType.DeclareWin, playerId });
       }
       break;
     }
@@ -119,29 +120,29 @@ export function legalActions(state: GameState, playerId: number): Action[] {
       // Win by discard (ron).
       if (canWinByDiscard(me, discard)) {
         actions.push({
-          type: 'claim',
+          type: ActionType.Claim,
           claim: { playerId, type: 'win' },
         });
       }
       // Pung: 2+ of the kind in hand.
       if (countOf(me.hand, discard.kindId) >= 2) {
-        actions.push({ type: 'claim', claim: { playerId, type: 'pung' } });
+        actions.push({ type: ActionType.Claim, claim: { playerId, type: 'pung' } });
       }
       // Kong (exposed): 3 of the kind in hand.
       if (countOf(me.hand, discard.kindId) >= 3) {
-        actions.push({ type: 'claim', claim: { playerId, type: 'kong' } });
+        actions.push({ type: ActionType.Claim, claim: { playerId, type: 'kong' } });
       }
       // Chow: only from the player to the discarder's LEFT.
       if (playerId === seatToLeftOf(state.currentPlayer)) {
         for (const pair of chowCompletions(me.hand, discard.kind)) {
           actions.push({
-            type: 'claim',
+            type: ActionType.Claim,
             claim: { playerId, type: 'chow', chowTiles: pair },
           });
         }
       }
       // Always allowed to pass.
-      actions.push({ type: 'pass', playerId });
+      actions.push({ type: ActionType.Pass, playerId });
       break;
     }
 

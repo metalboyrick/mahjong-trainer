@@ -43,6 +43,7 @@ export type {
   HandDecomposition,
   DecomposedMeld,
 } from './types';
+export { ActionType } from './types';
 
 // ---- Tile model ----
 export {

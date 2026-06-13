@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { legalActions, resolveClaims, chowCompletions, seatToLeftOf } from './legal';
 import { tile, hand } from './test-helpers';
 import type { GameState, Player, PendingClaim } from './types';
+import { ActionType } from './types';
 
 function player(id: number, h: string, overrides: Partial<Player> = {}): Player {
   return {
@@ -57,13 +58,13 @@ describe('chowCompletions', () => {
 describe('legalActions — phases', () => {
   it('offers draw only to the current player in toDraw', () => {
     const s = baseState({ phase: 'toDraw' });
-    expect(legalActions(s, 0).some((a) => a.type === 'draw')).toBe(true);
-    expect(legalActions(s, 1).some((a) => a.type === 'draw')).toBe(false);
+    expect(legalActions(s, 0).some((a) => a.type === ActionType.Draw)).toBe(true);
+    expect(legalActions(s, 1).some((a) => a.type === ActionType.Draw)).toBe(false);
   });
 
   it('offers discards to the current player in toDiscard', () => {
     const s = baseState({ phase: 'toDiscard' });
-    const discards = legalActions(s, 0).filter((a) => a.type === 'discard');
+    const discards = legalActions(s, 0).filter((a) => a.type === ActionType.Discard);
     expect(discards.length).toBeGreaterThan(0);
   });
 
@@ -78,7 +79,7 @@ describe('legalActions — phases', () => {
         player(3, 'd8 d9 d9 b1 b1 b1 c4 c5 c6 wn wn dw dw'),
       ],
     });
-    const kongs = legalActions(s, 0).filter((a) => a.type === 'declareKong');
+    const kongs = legalActions(s, 0).filter((a) => a.type === ActionType.DeclareKong);
     expect(kongs.length).toBe(1);
   });
 });
@@ -98,10 +99,10 @@ describe('legalActions — claims & priority', () => {
       ],
     });
     const seat1Chows = legalActions(s, 1).filter(
-      (a) => a.type === 'claim' && a.claim.type === 'chow',
+      (a) => a.type === ActionType.Claim && a.claim.type === 'chow',
     );
     const seat2Chows = legalActions(s, 2).filter(
-      (a) => a.type === 'claim' && a.claim.type === 'chow',
+      (a) => a.type === ActionType.Claim && a.claim.type === 'chow',
     );
     expect(seat1Chows.length).toBeGreaterThan(0);
     expect(seat2Chows.length).toBe(0);
@@ -114,7 +115,7 @@ describe('legalActions — claims & priority', () => {
       lastDiscard: { tile: tile('ww'), playerId: 0 },
     });
     const seat2 = legalActions(s, 2); // seat 2 holds ww ww
-    expect(seat2.some((a) => a.type === 'claim' && a.claim.type === 'pung')).toBe(true);
+    expect(seat2.some((a) => a.type === ActionType.Claim && a.claim.type === 'pung')).toBe(true);
   });
 
   it('always allows pass during claims and never lets discarder claim own tile', () => {
@@ -123,7 +124,7 @@ describe('legalActions — claims & priority', () => {
       currentPlayer: 0,
       lastDiscard: { tile: tile('ww'), playerId: 0 },
     });
-    expect(legalActions(s, 2).some((a) => a.type === 'pass')).toBe(true);
+    expect(legalActions(s, 2).some((a) => a.type === ActionType.Pass)).toBe(true);
     expect(legalActions(s, 0).length).toBe(0); // discarder gets nothing
   });
 });

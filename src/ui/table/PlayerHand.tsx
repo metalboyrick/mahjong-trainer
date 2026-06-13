@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   legalActions,
+  ActionType,
   type GameState,
   type Action,
   type Tile as EngineTile,
@@ -36,10 +37,10 @@ export function PlayerHand({
   }, [game.turn, game.phase, game.currentPlayer]);
 
   const canDiscard = (id: number) =>
-    legal.some((a) => a.type === 'discard' && a.tileId === id);
+    legal.some((a) => a.type === ActionType.Discard && a.tileId === id);
 
-  const kongActions = legal.filter((a) => a.type === 'declareKong');
-  const winAction = legal.find((a) => a.type === 'declareWin');
+  const kongActions = legal.filter((a) => a.type === ActionType.DeclareKong);
+  const winAction = legal.find((a) => a.type === ActionType.DeclareWin);
 
   const handleTileClick = (t: EngineTile) => {
     if (!myTurn || !canDiscard(t.id)) return;
@@ -75,7 +76,7 @@ export function PlayerHand({
               className="btn-ghost text-sm"
               onClick={() => onAction(a)}
             >
-              {a.type === 'declareKong' && a.kind === 'concealed'
+              {a.type === ActionType.DeclareKong && a.kind === 'concealed'
                 ? t('hand.declareConcealedKong')
                 : t('hand.declareAddedKong')}
             </button>

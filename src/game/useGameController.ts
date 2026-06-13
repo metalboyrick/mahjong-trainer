@@ -22,6 +22,7 @@ import {
   applyAction,
   legalActions,
   chooseAction,
+  ActionType,
   type GameState,
   type Action,
   type Variant,
@@ -113,7 +114,7 @@ export function useGameController(initialVariant: Variant) {
       const g = gameRef.current;
       if (g.phase !== 'toDiscard' || g.currentPlayer !== 0) return;
       const legal = legalActions(g, 0);
-      const act = legal.find((a) => a.type === 'discard' && a.tileId === tileId);
+      const act = legal.find((a) => a.type === ActionType.Discard && a.tileId === tileId);
       if (!act) return;
       commit(applyAction(g, act));
     },
@@ -127,8 +128,8 @@ export function useGameController(initialVariant: Variant) {
       const legal = legalActions(g, 0);
       const ok = legal.some((a) => JSON.stringify(a) === JSON.stringify(action));
       if (!ok) return;
-      if (action.type === 'declareWin') pushLog(i18n.t('ui:log.youDeclaredWin'));
-      if (action.type === 'declareKong') pushLog(i18n.t('ui:log.youDeclaredKong'));
+      if (action.type === ActionType.DeclareWin) pushLog(i18n.t('ui:log.youDeclaredWin'));
+      if (action.type === ActionType.DeclareKong) pushLog(i18n.t('ui:log.youDeclaredKong'));
       commit(applyAction(g, action));
     },
     [commit, pushLog],
@@ -148,8 +149,8 @@ export function useGameController(initialVariant: Variant) {
         const legal = legalActions(g, pid);
         if (legal.length === 0) continue;
         const act = chooseAction(g, pid, legal);
-        if (act.type === 'claim' || act.type === 'pass') {
-          if (act.type === 'claim') {
+        if (act.type === ActionType.Claim || act.type === ActionType.Pass) {
+          if (act.type === ActionType.Claim) {
             pushLog(
               i18n.t('ui:log.seatClaims', {
                 seat: seatName(pid),
@@ -162,7 +163,7 @@ export function useGameController(initialVariant: Variant) {
       }
 
       // Human's choice.
-      if (humanClaim && humanClaim.type === 'claim') {
+      if (humanClaim && humanClaim.type === ActionType.Claim) {
         pushLog(
           i18n.t('ui:log.youClaim', {
             claimType: i18n.t(`ui:claim.${(humanClaim.claim as PendingClaim).type}`),
@@ -171,11 +172,11 @@ export function useGameController(initialVariant: Variant) {
         g = applyAction(g, humanClaim);
       } else {
         // Pass for the human.
-        const passLegal = legalActions(g, 0).find((a) => a.type === 'pass');
+        const passLegal = legalActions(g, 0).find((a) => a.type === ActionType.Pass);
         if (passLegal) g = applyAction(g, passLegal);
       }
 
-      g = applyAction(g, { type: 'resolveClaims' });
+      g = applyAction(g, { type: ActionType.ResolveClaims });
       commit(g);
     },
     [commit, pushLog],
@@ -203,7 +204,7 @@ export function useGameController(initialVariant: Variant) {
         const legal = legalActions(cur, cur.currentPlayer);
         if (legal.length === 0) return;
         const act = chooseAction(cur, cur.currentPlayer, legal);
-        if (act.type === 'declareWin') {
+        if (act.type === ActionType.DeclareWin) {
           pushLog(
             cur.currentPlayer === 0
               ? i18n.t('ui:log.youWinSelfDraw')
@@ -220,7 +221,7 @@ export function useGameController(initialVariant: Variant) {
     if (g.phase === 'toDraw' && g.currentPlayer === 0) {
       setAiThinking(false);
       const legal = legalActions(g, 0);
-      const draw = legal.find((a) => a.type === 'draw');
+      const draw = legal.find((a) => a.type === ActionType.Draw);
       if (draw) {
         const t = window.setTimeout(() => commit(applyAction(gameRef.current, draw)), 120);
         timers.current.push(t);
@@ -238,7 +239,7 @@ export function useGameController(initialVariant: Variant) {
     if (g.phase === 'awaitingClaims') {
       setAiThinking(false);
       const humanLegal = legalActions(g, 0);
-      const claimActs = humanLegal.filter((a) => a.type === 'claim');
+      const claimActs = humanLegal.filter((a) => a.type === ActionType.Claim);
 
       if (claimActs.length === 0) {
         // Human has no claim — resolve immediately (AI-only window).
@@ -249,7 +250,7 @@ export function useGameController(initialVariant: Variant) {
 
       // Open a timed window for the human.
       const opts: ClaimOption[] = claimActs.map((a) => {
-        const claim = (a as Extract<Action, { type: 'claim' }>).claim;
+        const claim = (a as Extract<Action, { type: ActionType.Claim }>).claim;
         return { type: claim.type, action: a };
       });
       // Dedup chow labels that map to identical text but different tiles.
