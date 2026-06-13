@@ -10,8 +10,8 @@
   "variant": {
     "hk": "Hong Kong",
     "mcr": "Chinese Official",
-    "hkBadge": "Hong Kong 香港",
-    "mcrBadge": "Chinese Official 国标"
+    "hkBadge": "Hong Kong 香港 (Xiānggǎng)",
+    "mcrBadge": "Chinese Official 国标 (guóbiāo)"
   },
   "footer": {
     "credit": "Tiles by Cangjie6 (Wikimedia Commons), CC BY-SA 4.0. A practice trainer — see About for what the engine does and doesn’t do."
@@ -50,20 +50,20 @@
     "leftAi": "Left (AI)"
   },
   "wind": {
-    "east": "East Wind",
-    "south": "South Wind",
-    "west": "West Wind",
-    "north": "North Wind"
+    "east": "East Wind 東 (dōng)",
+    "south": "South Wind 南 (nán)",
+    "west": "West Wind 西 (xī)",
+    "north": "North Wind 北 (běi)"
   },
   "dragon": {
-    "red": "Red Dragon",
-    "green": "Green Dragon",
-    "white": "White Dragon"
+    "red": "Red Dragon 中 (zhōng)",
+    "green": "Green Dragon 發 (fā)",
+    "white": "White Dragon 白 (bái)"
   },
   "suit": {
-    "dots": "Dots",
-    "bamboo": "Bamboo",
-    "characters": "Characters"
+    "dots": "Dots 筒 (tǒng)",
+    "bamboo": "Bamboo 索 (suǒ)",
+    "characters": "Characters 萬 (wàn)"
   },
   "tile": {
     "suit": "{{rank}} of {{suit}}",
@@ -118,10 +118,10 @@
   "claim": {
     "claim": "Claim",
     "pass": "Pass",
-    "win": "Win",
-    "pung": "Pung",
-    "kong": "Kong",
-    "chow": "Chow"
+    "win": "Win 胡 (hú)",
+    "pung": "Pung 碰 (pèng)",
+    "kong": "Kong 槓 (gàng)",
+    "chow": "Chow 吃 (chī)"
   },
   "log": {
     "youDeclaredWin": "You declared a win (self-draw).",
@@ -137,7 +137,7 @@
     "exhaustiveDraw": "Exhaustive draw",
     "win": "{{seat}} win",
     "wins": "{{seat}} wins",
-    "selfDrawSub": "Self-draw (自摸)",
+    "selfDrawSub": "Self-draw 自摸 (zì mō)",
     "wonOffDiscard": "Won off {{seat}}’s discard",
     "drawBody": "The wall ran out before anyone completed a legal hand. No points change hands.",
     "noPatterns": "No named patterns scored (a bare/chicken hand).",

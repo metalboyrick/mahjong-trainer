@@ -50,20 +50,20 @@
     "leftAi": "上家（AI）"
   },
   "wind": {
-    "east": "东风",
-    "south": "南风",
-    "west": "西风",
-    "north": "北风"
+    "east": "东风 (dōng fēng)",
+    "south": "南风 (nán fēng)",
+    "west": "西风 (xī fēng)",
+    "north": "北风 (běi fēng)"
   },
   "dragon": {
-    "red": "红中",
-    "green": "发财",
-    "white": "白板"
+    "red": "红中 (hóng zhōng)",
+    "green": "发财 (fā cái)",
+    "white": "白板 (bái bǎn)"
   },
   "suit": {
-    "dots": "筒",
-    "bamboo": "条",
-    "characters": "万"
+    "dots": "筒 (tǒng)",
+    "bamboo": "条 (suǒ)",
+    "characters": "万 (wàn)"
   },
   "tile": {
     "suit": "{{rank}}{{suit}}",
@@ -116,12 +116,12 @@
     "yourTurnPick": "轮到你了——选一张牌打出。"
   },
   "claim": {
-    "claim": "鸣牌",
+    "claim": "鸣牌 (míng pái)",
     "pass": "过",
-    "win": "胡",
-    "pung": "碰",
-    "kong": "杠",
-    "chow": "吃"
+    "win": "胡 (hú)",
+    "pung": "碰 (pèng)",
+    "kong": "杠 (gàng)",
+    "chow": "吃 (chī)"
   },
   "log": {
     "youDeclaredWin": "你宣告胡牌（自摸）。",
