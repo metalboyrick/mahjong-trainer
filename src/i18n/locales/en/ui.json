@@ -37,7 +37,9 @@
       "scoringBody": "At hand end, every pattern that fired is itemised with its faan or points and who pays whom.",
       "rulesetsTitle": "Both rulesets",
       "rulesetsBody": "Switch between Hong Kong and Chinese Official; the tutorial scoring and strategy follow your choice."
-    }
+    },
+    "tutorialCta": "Interactive tutorial",
+    "tutorialSub": "New here? Play one guided hand — we walk you through every tap."
   },
   "seat": {
     "you": "You",
@@ -175,5 +177,8 @@
     "artSource": "Source category: <0>SVG Oblique illustrations of Mahjong tiles</0>",
     "rulesTitle": "Rules sources",
     "rulesBody": "Rules, scoring values, and strategy are taken from the project’s authoritative rules-and-strategy document, which web-verifies each value against the EMA Green Book (MCR), the World Mahjong Organization fan list, and the Hong Kong scoring references. Disputed or house-variable values are flagged as such in the learn pages rather than asserted as fact."
+  },
+  "learn": {
+    "tutorialCta": "Try the interactive tutorial"
   }
 }

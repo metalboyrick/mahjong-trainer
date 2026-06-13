@@ -14,13 +14,26 @@ import { Home } from './ui/Home';
 import { Table } from './ui/table/Table';
 import { Learn } from './ui/learn/Learn';
 import { About } from './ui/About';
+import { Tutorial } from './ui/tutorial/Tutorial';
 
-export type View = 'home' | 'play' | 'learn' | 'about';
+export type View = 'home' | 'play' | 'learn' | 'tutorial' | 'about';
 
 function App() {
   const { t } = useTranslation('ui');
   const [view, setView] = useState<View>('home');
   const [variant, setVariant] = useState<Variant>('hk');
+
+  // The interactive tutorial is an immersive, full-screen takeover (its own
+  // overlay + exit affordances), so it renders without the app chrome.
+  if (view === 'tutorial') {
+    return (
+      <Tutorial
+        variant={variant}
+        onExit={() => setView('home')}
+        onGoToPlay={() => setView('play')}
+      />
+    );
+  }
 
   return (
     <div className="flex min-h-[100dvh] flex-col">
@@ -28,13 +41,23 @@ function App() {
 
       <main className="flex-1">
         {view === 'home' && (
-          <Home variant={variant} onChangeVariant={setVariant} onNavigate={setView} />
+          <Home
+            variant={variant}
+            onChangeVariant={setVariant}
+            onNavigate={setView}
+          />
         )}
         {view === 'play' && (
           // key on variant so a clean hand is dealt when the ruleset changes.
           <Table key={variant} variant={variant} onChangeVariant={setVariant} />
         )}
-        {view === 'learn' && <Learn variant={variant} onChangeVariant={setVariant} />}
+        {view === 'learn' && (
+          <Learn
+            variant={variant}
+            onChangeVariant={setVariant}
+            onStartTutorial={() => setView('tutorial')}
+          />
+        )}
         {view === 'about' && <About />}
       </main>
 

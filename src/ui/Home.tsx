@@ -37,13 +37,31 @@ export function Home({
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <button type="button" className="btn-primary" onClick={() => onNavigate('play')}>
+            <button
+              type="button"
+              className="btn-primary min-h-[44px]"
+              onClick={() => onNavigate('tutorial')}
+            >
+              {t('home.tutorialCta')}
+            </button>
+            <button
+              type="button"
+              className="btn-ghost min-h-[44px]"
+              onClick={() => onNavigate('play')}
+            >
               {t('home.playCta')}
             </button>
-            <button type="button" className="btn-ghost" onClick={() => onNavigate('learn')}>
+            <button
+              type="button"
+              className="btn-ghost min-h-[44px]"
+              onClick={() => onNavigate('learn')}
+            >
               {t('home.learnCta')}
             </button>
           </div>
+          <p className="mt-3 max-w-[48ch] text-sm text-bone-300/60">
+            {t('home.tutorialSub')}
+          </p>
 
           <div className="mt-8">
             <div className="mb-2 text-sm text-bone-300/60">{t('home.chooseRuleset')}</div>

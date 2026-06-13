@@ -37,7 +37,9 @@
       "scoringBody": "Di akhir tangan, setiap pola yang muncul dirinci beserta faan atau poinnya dan siapa membayar siapa.",
       "rulesetsTitle": "Kedua set aturan",
       "rulesetsBody": "Beralih antara Hong Kong dan Standar Tiongkok; penilaian dan strategi tutorial mengikuti pilihan Anda."
-    }
+    },
+    "tutorialCta": "Tutorial interaktif",
+    "tutorialSub": "Baru di sini? Mainkan satu tangan terpandu — kami memandu setiap ketukan."
   },
   "seat": {
     "you": "Anda",
@@ -175,5 +177,8 @@
     "artSource": "Kategori sumber: <0>SVG Oblique illustrations of Mahjong tiles</0>",
     "rulesTitle": "Sumber aturan",
     "rulesBody": "Aturan, nilai penilaian, dan strategi diambil dari dokumen aturan-dan-strategi otoritatif proyek ini, yang memverifikasi setiap nilai melalui web terhadap EMA Green Book (MCR), daftar fan World Mahjong Organization, dan rujukan penilaian Hong Kong. Nilai yang diperdebatkan atau bervariasi antar meja ditandai sebagaimana adanya di halaman belajar, bukan dinyatakan sebagai fakta."
+  },
+  "learn": {
+    "tutorialCta": "Coba tutorial interaktif"
   }
 }

@@ -1,0 +1,62 @@
+{
+  "eyebrow": "Interactive tutorial",
+  "title": "Play your first hand",
+  "progress": "Step {{current}} of {{total}}",
+  "next": "Next",
+  "skip": "Skip tutorial",
+  "exit": "Exit tutorial",
+  "table": {
+    "discardArea": "Discards",
+    "noDiscardYet": "No discards yet"
+  },
+  "steps": {
+    "hand": {
+      "title": "This is your hand",
+      "body": "These 14 tiles are yours. There are three number suits — Dots 筒 (tǒng), Bamboo 索 (suǒ), Characters 萬 (wàn) — plus honor tiles like winds and dragons. Each tile shows its name in pinyin."
+    },
+    "goal": {
+      "title": "The goal",
+      "body": "To win you need four sets plus one pair (14 tiles). A set is three-in-a-row of one suit (a chow), three identical tiles (a pung), or four identical (a kong). You already hold a Dots run, a Bamboo run, and two pairs."
+    },
+    "discardDud": {
+      "title": "Take a turn",
+      "body": "A turn is simple: you drew a tile, now discard one you don't need. The East Wind 東 (dōng) here is a lone tile that helps nothing — let it go.",
+      "hint": "Tap the highlighted East Wind tile to discard it."
+    },
+    "claimPung": {
+      "title": "Claim a discard",
+      "body": "An opponent just discarded a South Wind 南 (nán). You hold two of them, so you can claim it to form a pung 碰 (pèng) — a triplet. Claiming takes another player's discard instead of drawing.",
+      "hint": "Tap 碰 (pèng) to claim the pung."
+    },
+    "discardSurplus": {
+      "title": "Tidy your hand",
+      "body": "After claiming you have one tile too many. The lone 9 Bamboo 索 (suǒ) doesn't fit any set — discard it to leave a clean, almost-finished hand.",
+      "hint": "Tap the highlighted 9 Bamboo to discard it."
+    },
+    "ready": {
+      "title": "You're one away",
+      "body": "Look at your hand: a Dots run, a Bamboo run, your South Wind pung, and two pairs — 5 Characters 萬 (wàn) and Red Dragon 中 (zhōng). Completing either pair into a triplet wins. You need just one tile.",
+      "hint": "Draw the next tile from the wall."
+    },
+    "declareWin": {
+      "title": "Declare a win",
+      "body": "You drew a third 5 Characters 萬 (wàn) — that completes your fourth set. Four sets plus the Red Dragon pair is a winning hand 和牌 (hú pái)!",
+      "hint": "Tap “Declare win” to finish the hand."
+    },
+    "done": {
+      "title": "You won your first hand!",
+      "body": "You drew, discarded, claimed a pung, and completed four sets plus a pair. That's the whole loop. Play a real hand against the computer, or open Learn mode for scoring and strategy."
+    }
+  },
+  "nudge": {
+    "discardDud": "Not that one — discard the highlighted East Wind tile so your useful tiles stay together.",
+    "discardSurplus": "Not that one — the highlighted 9 Bamboo is the tile that fits nothing.",
+    "mustClaim": "For this lesson, claim the pung 碰 (pèng) — tap the 碰 button to take the tile.",
+    "notNow": "One step at a time — follow the highlighted action."
+  },
+  "done": {
+    "play": "Play a real hand",
+    "replay": "Replay tutorial",
+    "exit": "Back to home"
+  }
+}
