@@ -1,0 +1,4 @@
+# SPA fallback: serve index.html for any path so client-side navigation
+# (and any future routes) resolve instead of 404ing. The app currently uses
+# state-based navigation with no sub-paths, so this is a safety net.
+/*  /index.html  200
